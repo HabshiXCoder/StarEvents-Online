@@ -1,0 +1,21 @@
+﻿@model string
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    <div class="text-center my-4 glass-card qr-card-animate p-4">
+        <div class="qr-image-wrapper mb-3">
+            <img src="@Model" alt="Ticket QR Code" class="img-fluid rounded shadow-lg border border-4 border-primary qr-image" />
+        </div>
+        <div class="mb-2">
+            <span class="fw-semibold text-primary" style="font-size:1.15rem;">
+                <i class="fa fa-qrcode"></i> Present this QR code at event check-in
+            </span>
+        </div>
+        <a href="@Model" download class="btn btn-gradient-primary btn-sm mt-1 download-qr-btn px-4 py-2">
+            <i class="fa fa-download"></i> Download QR Code
+        </a>
+    </div>
+}
+else
+{
+    <p class="text-muted text-center py-3 rounded bg-light border">QR code not available.</p>
+}

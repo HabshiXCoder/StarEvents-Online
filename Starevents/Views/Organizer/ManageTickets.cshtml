@@ -1,0 +1,178 @@
+﻿@model Starevents.ViewModels.ManageTicketsViewModel
+@{
+    ViewBag.Title = "Manage Tickets – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/managetickets.css" />
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success text-center mb-2">@successMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger text-center mb-2">@errorMessage</div>
+}
+
+<h2 class="fw-bold text-gradient mb-4"><i class="fa fa-ticket-alt"></i> Ticket Bookings</h2>
+
+<form method="get" asp-action="ManageTickets" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Filter by Event</label>
+            <select name="eventId" class="form-select">
+                <option value="">All Events</option>
+                @foreach (var evt in Model.Events)
+                {
+                    if (Model.SelectedEventId == evt.Id)
+                    {
+                        <option value="@evt.Id" selected="selected">@evt.Title (@evt.BookedTickets/@evt.Capacity)</option>
+                    }
+                    else
+                    {
+                        <option value="@evt.Id">@evt.Title (@evt.BookedTickets/@evt.Capacity)</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Search by Customer</label>
+            <input type="text" name="customer" class="form-control" placeholder="Name or Email" value="@Model.SearchCustomer" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-gradient-primary">Search</button>
+            <a href="@Url.Action("ManageTickets", "Organizer")" class="btn btn-outline-secondary ms-2">Reset</a>
+        </div>
+        <div class="col-md-3 text-end">
+            <button type="button" class="btn btn-gradient-success" onclick="downloadTableAsCSV('ticketTable', 'Tickets.csv')">
+                <i class="fa fa-download"></i> Export CSV
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive glass-table">
+    <table class="table table-hover table-striped" id="ticketTable">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Booked At</th>
+                <th>Status</th>
+                <th>QR Code</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.Tickets)
+            {
+                <tr>
+                    <td>@ticket.EventTitle</td>
+                    <td>@ticket.CustomerName</td>
+                    <td>@ticket.CustomerEmail</td>
+                    <td>@ticket.BookingDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        @if (ticket.Status == "Booked")
+                        {
+                            <span class="badge bg-success">Booked</span>
+                        }
+                        else if (ticket.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(ticket.QRCodePath))
+                        {
+                            <img src="@Url.Content(ticket.QRCodePath)" alt="QR Code" style="width:60px;height:60px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">N/A</span>
+                        }
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#receiptModal" data-ticketid="@ticket.Id">
+                            <i class="fa fa-receipt"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h5 class="modal-title" id="receiptModalLabel"><i class="fa fa-receipt"></i> Ticket Receipt</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="receiptModalBody">
+                <!-- Receipt details will be loaded here via JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // CSV Export
+        function downloadTableAsCSV(tableId, filename) {
+            var csv = [];
+            var rows = document.querySelectorAll("#" + tableId + " tr");
+            for (var i = 0; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll("td, th");
+                for (var j = 0; j < cols.length; j++)
+                    row.push('"' + cols[j].innerText.replace(/"/g, '""') + '"');
+                csv.push(row.join(","));
+            }
+            var csvString = csv.join("\n");
+            var blob = new Blob([csvString], { type: "text/csv" });
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            var receiptModal = document.getElementById('receiptModal');
+            receiptModal.addEventListener('show.bs.modal', function (event) {
+                var btn = event.relatedTarget;
+                var ticketId = btn.getAttribute('data-ticketid');
+                // TS1109 FIX: Razor always outputs valid JS
+                var tickets = @Html.Raw(
+                    Model.Tickets != null
+                        ? System.Text.Json.JsonSerializer.Serialize(Model.Tickets)
+                        : "[]"
+                );
+                var found = tickets.find(x => x.Id == ticketId);
+                var html = '';
+                if(found){
+                    html += `<div class="row"><div class="col-md-6"><b>Event:</b> ${found.EventTitle}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Customer:</b> ${found.CustomerName}</div><div class="col-md-6"><b>Email:</b> ${found.CustomerEmail}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Booked At:</b> ${found.BookingDate}</div><div class="col-md-6"><b>Status:</b> ${found.Status}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Price:</b> Rs. ${found.Price?.toFixed(2) ?? 'N/A'}</div><div class="col-md-6"><b>Promo Applied:</b> ${found.PromoCode ?? 'N/A'}</div></div>`;
+                    if(found.QRCodePath){
+                        html += `<hr/><div class="text-center"><b>QR Code:</b><br/><img src='${found.QRCodePath}' width='120' height='120'/></div>`;
+                    }
+                }else{
+                    html = '<div class="alert alert-warning">Ticket not found!</div>';
+                }
+                document.getElementById('receiptModalBody').innerHTML = html;
+            });
+        });
+    </script>
+}

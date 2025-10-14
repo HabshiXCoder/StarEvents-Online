@@ -1,0 +1,75 @@
+﻿@model Starevents.ViewModels.CustomerEventDetailsViewModel
+@{
+    ViewBag.Title = $"{Model.Title} – Event Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/customer-eventdetails.css" />
+
+<div class="row mb-4">
+    <div class="col-md-7">
+        <div class="glass-card event-banner-card mb-3">
+            <img src="@Model.EventBannerUrl" alt="@Model.Title" class="event-banner-img" />
+        </div>
+        <div class="glass-card p-4">
+            <h2 class="fw-bold text-gradient mb-2">@Model.Title</h2>
+            <span class="badge bg-info">@Model.CategoryName</span>
+            <span class="badge bg-secondary ms-2">@Model.VenueName</span>
+            @if (Model.IsNew)
+            {
+                <span class="badge bg-success ms-2">New</span>
+            }
+            <div class="mt-2 mb-2">
+                <i class="fa fa-calendar"></i> <b>Date:</b> @Model.EventDate.ToString("yyyy-MM-dd HH:mm")<br />
+                <i class="fa fa-money-bill"></i> <b>Price:</b> Rs. @Model.Price.ToString("N2")<br />
+                <i class="fa fa-user"></i> <b>Organizer:</b> @Model.OrganizerName
+            </div>
+            <div class="mb-2">
+                <i class="fa fa-map-marker-alt"></i> <b>Location:</b> @Model.VenueLocation<br />
+                <i class="fa fa-address-card"></i> <b>Address:</b> @Model.VenueAddress
+            </div>
+            <div class="mb-2">
+                <span class="badge bg-warning text-dark"><i class="fa fa-users"></i> Remaining: @Model.RemainingCapacity / @Model.Capacity</span>
+                @if (Model.FewSeatsLeft)
+                {
+                    <span class="badge bg-danger ms-2">Few Seats Left!</span>
+                }
+                @if (Model.Status == "Active")
+                {
+                    <span class="badge bg-success ms-2">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary ms-2">@Model.Status</span>
+                }
+            </div>
+            <hr />
+            <h5 class="fw-semibold mb-2">About This Event</h5>
+            <p class="mb-0">@Model.Description</p>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="glass-card p-4 mb-3">
+            <h4 class="fw-bold mb-3 text-gradient">Book Your Ticket</h4>
+            @if (Model.RemainingCapacity > 0 && Model.Status == "Active")
+            {
+                <a class="btn btn-gradient-success w-100" href="@Url.Action("Checkout", "Payment", new { eventId = Model.Id })">
+                    <i class="fa fa-ticket-alt"></i> Book Now
+                </a>
+            }
+            else
+            {
+                <span class="badge bg-danger w-100 py-3">Sold Out</span>
+            }
+        </div>
+        <div class="glass-card p-4">
+            <h5 class="fw-semibold mb-2">Venue & Organizer</h5>
+            <ul class="list-unstyled mb-0">
+                <li><b>Venue:</b> @Model.VenueName</li>
+                <li><b>Location:</b> @Model.VenueLocation</li>
+                <li><b>Address:</b> @Model.VenueAddress</li>
+                <li><b>Organizer:</b> @Model.OrganizerName</li>
+            </ul>
+        </div>
+    </div>
+</div>

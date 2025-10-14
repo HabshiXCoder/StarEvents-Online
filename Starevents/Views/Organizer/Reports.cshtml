@@ -1,0 +1,216 @@
+﻿@model Starevents.ViewModels.OrganizerReportsViewModel
+
+@{
+    ViewBag.Title = "Organizer Reports – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/orreports.css" />
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success text-center mb-2">@successMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger text-center mb-2">@errorMessage</div>
+}
+
+<h2 class="fw-bold text-center mb-4 text-gradient"><i class="fa fa-chart-bar"></i> My Event Analytics</h2>
+
+<form asp-action="Reports" method="get" class="mb-4">
+    <div class="row align-items-end">
+        <div class="col-md-3">
+            <label for="type" class="form-label">Report Type</label>
+            <select name="type" id="type" class="form-select">
+                <option value="">All</option>
+                <option value="Sales">Sales</option>
+                <option value="Attendance">Attendance</option>
+                <option value="PromoCodeUsage">Promo Code Usage</option>
+                <option value="MonthlyRevenue">Monthly Revenue</option>
+                <option value="TopEvents">Top Events</option>
+                <option value="TopCustomers">Top Customers</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="startDate" class="form-label">Start Date</label>
+            <input type="date" name="startDate" id="startDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label for="endDate" class="form-label">End Date</label>
+            <input type="date" name="endDate" id="endDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-gradient-primary mt-3 mt-md-0">View Report</button>
+        </div>
+    </div>
+</form>
+
+<form asp-action="GenerateReport" method="post" class="mb-4">
+    <div class="row align-items-end">
+        <div class="col-md-3">
+            <label for="generateType" class="form-label">Generate Report Type</label>
+            <select name="type" id="generateType" class="form-select" required>
+                <option value="">Select Type</option>
+                <option value="Sales">Sales</option>
+                <option value="Attendance">Attendance</option>
+                <option value="PromoCodeUsage">Promo Code Usage</option>
+                <option value="MonthlyRevenue">Monthly Revenue</option>
+                <option value="TopEvents">Top Events</option>
+                <option value="TopCustomers">Top Customers</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="generateStartDate" class="form-label">Start Date</label>
+            <input type="date" name="startDate" id="generateStartDate" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <label for="generateEndDate" class="form-label">End Date</label>
+            <input type="date" name="endDate" id="generateEndDate" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-gradient-success mt-3 mt-md-0">Generate Report</button>
+        </div>
+    </div>
+</form>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <canvas id="barChart"></canvas>
+    </div>
+    <div class="col-md-6 mb-4">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-3 text-gradient">Recent Reports</h3>
+<div class="table-responsive glass-table">
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Period</th>
+                <th>Generated At</th>
+                <th>Status</th>
+                <th>Total Revenue</th>
+                <th>Total Tickets</th>
+                <th>Top Event</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.RecentReports)
+            {
+                <tr>
+                    <td>@r.Name</td>
+                    <td>@r.Type</td>
+                    <td>
+                        @(r.StartDate?.ToString("yyyy-MM-dd") ?? "N/A") -
+                        @(r.EndDate?.ToString("yyyy-MM-dd") ?? "N/A")
+                    </td>
+                    <td>@r.GeneratedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        @if (r.Status?.ToLower() == "completed")
+                        {
+                            <span class="badge bg-success">Completed</span>
+                        }
+                        else if (r.Status?.ToLower() == "pending")
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Failed</span>
+                        }
+                    </td>
+                    <td>@r.TotalRevenue.ToString("C")</td>
+                    <td>@r.TotalTicketsSold</td>
+                    <td>
+                        @r.TopEventName ?? "N/A"
+                        @if (r.TopEventTicketsSold > 0)
+                        {
+                            <span class="badge bg-info ms-1">@r.TopEventTicketsSold tickets</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="@Url.Action("DetailsReport", "Organizer", new { id = r.Id })" class="btn btn-sm btn-outline-info me-2" title="View">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                        @if (!string.IsNullOrWhiteSpace(r.FilePath))
+                        {
+                            <a href="@Url.Action("DownloadReport", "Organizer", new { id = r.Id })" class="btn btn-sm btn-outline-success me-2" title="Download">
+                                <i class="fa fa-download"></i>
+                            </a>
+                        }
+                        <a href="@Url.Action("DeleteReport", "Organizer", new { id = r.Id })" class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Delete this report?');" title="Delete">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Bar Chart: Events, Tickets, Revenue
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Events', 'Tickets Sold', 'Revenue'],
+                datasets: [{
+                    label: 'Summary',
+                    data: [
+                        @Model.TotalEvents,
+                        @Model.TotalTicketsSold,
+                        @Model.TotalRevenue
+                    ],
+                    backgroundColor: ['#6366f1', '#38bdf8', '#10b981'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Events, Tickets, Revenue' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Pie Chart: Promo Used, Venues, Customers
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Promo Used', 'Venues', 'Customers'],
+                datasets: [{
+                    data: [
+                        @Model.TotalPromoUsed,
+                        @Model.TotalVenues,
+                        @Model.TotalCustomers
+                    ],
+                    backgroundColor: ['#fde68a', '#ef4444', '#a5b4fc'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Promo, Venue, Customer Distribution' }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,156 @@
+﻿@model Starevents.ViewModels.OrganizerReportsViewModel
+@{
+    ViewBag.Title = "Event Reports – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/managetickets.css" />
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success text-center mb-3">@successMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger text-center mb-3">@errorMessage</div>
+}
+
+<h2 class="fw-bold text-gradient mb-4"><i class="fa fa-chart-bar"></i> Event Reports</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Events</h5>
+            <div class="display-6 fw-bold text-primary">@Model.TotalEvents</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Tickets Sold</h5>
+            <div class="display-6 fw-bold text-success">@Model.TotalTicketsSold</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Revenue</h5>
+            <div class="display-6 fw-bold text-info">Rs. @Model.TotalRevenue.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Promo Used</h5>
+            <div class="display-6 fw-bold text-warning">@Model.TotalPromoUsed</div>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-semibold mt-4 mb-2"><i class="fa fa-calendar-alt"></i> Event Wise Report</h4>
+<div class="table-responsive glass-table">
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Tickets Sold</th>
+                <th>Revenue</th>
+                <th>Promo Used</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var evt in Model.EventReports)
+            {
+                <tr>
+                    <td>@evt.EventTitle</td>
+                    <td>@evt.EventDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (evt.Status == "Active")
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else if (evt.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@evt.Status</span>
+                        }
+                    </td>
+                    <td>@evt.TicketsSold</td>
+                    <td>Rs. @evt.Revenue.ToString("N2")</td>
+                    <td>@evt.PromoUsed</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h4 class="fw-semibold mt-5 mb-2"><i class="fa fa-percent"></i> Promo Codes Report</h4>
+<div class="table-responsive glass-table">
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Event</th>
+                <th>Current Usage</th>
+                <th>Max Usage</th>
+                <th>Discount (%)</th>
+                <th>Flat Discount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var promo in Model.PromoReports)
+            {
+                <tr>
+                    <td>@promo.Code</td>
+                    <td>@promo.EventTitle</td>
+                    <td>@promo.CurrentUsage</td>
+                    <td>@promo.MaxUsage</td>
+                    <td>
+                        @if (promo.DiscountPercent > 0)
+                        {
+                            <span class="badge bg-info">@promo.DiscountPercent.ToString("N0")%</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        @if (promo.FlatDiscount > 0)
+                        {
+                            <span class="badge bg-warning">Rs. @promo.FlatDiscount.ToString("N2")</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        @if (promo.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        // Optional: Add chart visualizations using Chart.js or similar
+        // Example: Render a bar chart for event revenue
+        // var eventReports = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.EventReports));
+        // Use Chart.js logic here if desired.
+    </script>
+}

@@ -1,0 +1,167 @@
+﻿@model Starevents.ViewModels.ManageEventsViewModel
+@{
+    ViewBag.Title = "Manage Events – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/manageevents.css" />
+
+<div class="container my-4">
+    <h2 class="fw-bold mb-4 text-gradient">
+        <i class="fa fa-list"></i> Manage My Events
+    </h2>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (Model.Events != null && Model.Events.Any())
+    {
+        <div class="table-responsive glass-table">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var evt in Model.Events)
+                    {
+                        <tr>
+                            <td class="fw-bold">@evt.Title</td>
+                            <td>@evt.EventDate.ToString("yyyy-MM-dd")</td>
+                            <td>@evt.Venue?.Name</td>
+                            <td>@evt.Category?.Name</td>
+                            <td>@evt.Price.ToString("C")</td>
+                            <td>@evt.Capacity</td>
+                            <td>
+                                <span class="badge @(evt.Status == "Active" ? "bg-success" : "bg-danger")">
+                                    @evt.Status
+                                </span>
+                            </td>
+                            <td>
+                                <!-- Edit Button triggers the modal -->
+                                <button class="btn btn-sm btn-outline-primary me-1"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editEventModal"
+                                        data-eventid="@evt.Id"
+                                        data-title="@evt.Title"
+                                        data-date="@evt.EventDate.ToString("yyyy-MM-dd")"
+                                        data-venueid="@evt.VenueId"
+                                        data-categoryid="@evt.CategoryId"
+                                        data-price="@evt.Price"
+                                        data-capacity="@evt.Capacity"
+                                        data-description="@evt.Description">
+                                    <i class="fa fa-edit"></i> Edit
+                                </button>
+                                <form asp-action="DeleteEvent" asp-controller="Organizer" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this event?');">
+                                    <input type="hidden" name="id" value="@evt.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fa fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No events found. <a href="@Url.Action("CreateEvent", "Organizer")" class="btn btn-sm btn-gradient-primary ms-2"><i class="fa fa-plus"></i> Create Event</a></div>
+    }
+</div>
+
+<!-- Edit Event Modal -->
+<div class="modal fade" id="editEventModal" tabindex="-1" aria-labelledby="editEventLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content glass-card">
+            <form id="editEventForm" asp-action="EditEventAjax" asp-controller="Organizer" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editEventLabel"><i class="fa fa-edit"></i> Edit Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body row g-3">
+                    <input type="hidden" id="editEventId" name="Id" />
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Event Title</label>
+                        <input type="text" id="editTitle" name="Title" class="form-control" maxlength="120" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Event Date</label>
+                        <input type="date" id="editDate" name="EventDate" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Venue</label>
+                        <select id="editVenueId" name="VenueId" class="form-select" required>
+                            <option value="">Select Venue</option>
+                            @foreach (var venue in Model.Venues)
+                            {
+                                <option value="@venue.Id">@venue.Name (@venue.City, @venue.Country)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Category</label>
+                        <select id="editCategoryId" name="CategoryId" class="form-select" required>
+                            <option value="">Select Category</option>
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.Id">@cat.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Ticket Price (LKR)</label>
+                        <input type="number" id="editPrice" name="Price" class="form-control" min="0" step="0.01" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Capacity</label>
+                        <input type="number" id="editCapacity" name="Capacity" class="form-control" min="1" required />
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Description</label>
+                        <textarea id="editDescription" name="Description" class="form-control" rows="3" maxlength="1000"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-gradient-primary px-4">
+                        <i class="fa fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var editEventModal = document.getElementById('editEventModal');
+            editEventModal.addEventListener('show.bs.modal', function (event) {
+                var button = event.relatedTarget;
+                document.getElementById('editEventId').value = button.getAttribute('data-eventid');
+                document.getElementById('editTitle').value = button.getAttribute('data-title');
+                document.getElementById('editDate').value = button.getAttribute('data-date');
+                document.getElementById('editVenueId').value = button.getAttribute('data-venueid');
+                document.getElementById('editCategoryId').value = button.getAttribute('data-categoryid');
+                document.getElementById('editPrice').value = button.getAttribute('data-price');
+                document.getElementById('editCapacity').value = button.getAttribute('data-capacity');
+                document.getElementById('editDescription').value = button.getAttribute('data-description');
+            });
+        });
+    </script>
+}

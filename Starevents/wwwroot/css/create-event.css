@@ -1,0 +1,89 @@
+﻿.glass-create-event {
+    background: rgba(255,255,255,0.88);
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(60,72,88,0.15);
+    backdrop-filter: blur(8px);
+    margin-bottom: 2rem;
+}
+
+.card-header.bg-gradient-primary {
+    background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%) !important;
+    color: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 1.25rem 1.5rem;
+}
+
+.card-body {
+    padding: 2rem 1.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #6366f1;
+}
+
+input.form-control, textarea.form-control, select.form-select {
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #f7f9fc;
+    transition: border-color 0.2s;
+}
+
+    input.form-control:focus, textarea.form-control:focus, select.form-select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px #6366f122;
+    }
+
+.btn-gradient-primary {
+    background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: .5rem 2rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.09);
+    transition: background 0.2s;
+}
+
+    .btn-gradient-primary:hover {
+        background: linear-gradient(90deg, #4338ca 0%, #0ea5e9 100%);
+        color: #fff;
+    }
+
+.btn-secondary {
+    border-radius: 20px;
+    font-weight: 600;
+    padding: .5rem 2rem;
+}
+
+.text-danger {
+    font-size: 0.98em;
+    margin-left: 2px;
+}
+
+.select2-container .select2-selection--single {
+    border-radius: 12px !important;
+    height: 38px !important;
+    padding: 4px 12px !important;
+    background: #f7f9fc !important;
+    border: 1px solid #d1d5db !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #6366f1 !important;
+    line-height: 30px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 38px !important;
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem 0.5rem;
+    }
+
+    .card-header {
+        padding: 1rem 0.75rem;
+    }
+}

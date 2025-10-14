@@ -1,0 +1,30 @@
+﻿@model Starevents.ViewModels.CancelTicketViewModel
+@{
+    ViewBag.Title = "Cancel Ticket";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="cancel-ticket-container">
+    <h2>Cancel Ticket</h2>
+    <div class="cancel-ticket-card">
+        <div><b>Event:</b> @Model.EventTitle</div>
+        <div><b>Date:</b> @Model.EventDate.ToString("yyyy-MM-dd HH:mm")</div>
+        <div><b>Venue:</b> @Model.VenueName</div>
+        <div><b>Price:</b> Rs. @Model.Price.ToString("N2")</div>
+        <div><b>Status:</b> @Model.Status</div>
+        <div><b>Payment Status:</b> @Model.PaymentStatus</div>
+        @if (Model.RefundAmount > 0)
+        {
+            <div class="refund-info"><b>Refund Amount if cancelled:</b> Rs. @Model.RefundAmount.ToString("N2")<br /><span>(100% refund granted)</span></div>
+        }
+        else
+        {
+            <div class="refund-info"><b>No refund will be issued.</b></div>
+        }
+        <form method="post" asp-action="CancelTicketConfirmed" asp-controller="Customer">
+            <input type="hidden" name="ticketId" value="@Model.TicketId" />
+            <button type="submit" class="btn-cancel-confirm">Confirm Cancel Ticket</button>
+            <a href="@Url.Action("MyTickets", "Customer")" class="btn-back">Back</a>
+        </form>
+    </div>
+</div>

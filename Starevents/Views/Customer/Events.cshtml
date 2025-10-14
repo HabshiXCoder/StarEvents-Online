@@ -1,0 +1,101 @@
+﻿@model Starevents.ViewModels.CustomerEventsViewModel
+@{
+    ViewBag.Title = "Browse Events – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/customer-events.css" />
+
+<h2 class="fw-bold text-gradient mb-4"><i class="fa fa-calendar-check"></i> Browse Upcoming Events</h2>
+
+<form method="get" asp-action="Events" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Search</label>
+            <input type="text" name="search" class="form-control" placeholder="Event, Venue, Organizer..." value="@Model.SearchQuery" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select name="categoryId" class="form-select">
+                <option value="">All Categories</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    @if (cat.Id == Model.SelectedCategoryId)
+                    {
+                        <option value="@cat.Id" selected>@cat.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" value="@(Model.SelectedDate?.ToString("yyyy-MM-dd") ?? "")" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Max Price</label>
+            <input type="number" step="0.01" name="maxPrice" class="form-control" placeholder="e.g. 500" value="@(Model.MaxPrice?.ToString("N2") ?? "")" />
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <div class="form-check me-2">
+                <input type="checkbox" class="form-check-input" name="onlyAvailable" id="onlyAvailable" value="true" @(Model.OnlyAvailable ? "checked" : "") />
+                <label class="form-check-label" for="onlyAvailable">Only Show Available</label>
+            </div>
+            <button type="submit" class="btn btn-gradient-primary ms-2">Filter</button>
+            <a href="@Url.Action("Events", "Customer")" class="btn btn-outline-secondary ms-2">Reset</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Events.Any())
+{
+    <div class="alert alert-info mt-4">No events found. Try changing your filter/search.</div>
+}
+else
+{
+    <div class="row g-4">
+    @foreach (var evt in Model.Events)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card event-card shadow-sm h-100">
+                <img src="@evt.BannerUrl" alt="@evt.Title" class="event-banner mb-2" />
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-gradient mb-1">@evt.Title</h5>
+                    <span class="badge bg-info">@evt.CategoryName</span>
+                    <span class="badge bg-secondary ms-2">@evt.VenueName</span>
+                    <span class="badge bg-warning text-dark ms-2"><i class="fa fa-users"></i> @evt.RemainingCapacity/@evt.Capacity</span>
+                    @if (evt.IsNew)
+                    {
+                        <span class="badge bg-success ms-2">New</span>
+                    }
+                    <div class="small text-muted mb-1"><i class="fa fa-user"></i> Organizer: @evt.OrganizerName</div>
+                    <div class="mb-2">
+                        <i class="fa fa-calendar"></i> @evt.EventDate.ToString("yyyy-MM-dd HH:mm")
+                        <span class="ms-2"><i class="fa fa-money-bill"></i> Rs. @evt.Price.ToString("N2")</span>
+                    </div>
+                    <p class="card-text">@evt.Description</p>
+                    @if (evt.FewSeatsLeft)
+                    {
+                        <span class="badge bg-danger">Few seats left!</span>
+                    }
+                </div>
+                <div class="card-footer bg-transparent text-end">
+                    @if (evt.CanBook)
+                    {
+                        <a class="btn btn-gradient-success" href="@Url.Action("EventDetails", "Customer", new { eventId = evt.Id })">
+                            <i class="fa fa-ticket-alt"></i> Book Now
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Sold Out</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}

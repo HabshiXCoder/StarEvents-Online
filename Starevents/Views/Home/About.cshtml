@@ -1,0 +1,237 @@
+﻿@{
+    ViewBag.Title = "About StarEvents Pvt Ltd";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--
+    ABOUT PAGE (OOP Principles)
+    - b. ENCAPSULATION: Only public company story, values, and team exposed.
+    - c. ABSTRACTION: No backend or system logic shown; focus on experience.
+    - d. INHERITANCE: Uses shared layout (_Layout.cshtml).
+    - e. HIGH COHESION: All content centered on StarEvents, its journey, and impact.
+    - f. LOOSE COUPLING: Sections modular and easy to update independently.
+-->
+<!-- Hero Section (Encapsulation, Abstraction, Inheritance) -->
+<div class="about-hero d-flex justify-content-center align-items-center position-relative">
+    <div class="about-bg-glow"></div>
+    <div class="glass-card text-center p-5 mx-auto animate-fade-in about-card shadow-lg">
+        <img src="@Url.Content("~/images/logo.png")" alt="StarEvents Logo" class="about-logo mb-3" />
+        <h1 class="fw-bold about-title-gradient mb-3 display-4">About StarEvents Pvt Ltd</h1>
+        <p class="lead text-secondary mb-3">
+            <span class="fw-semibold text-primary">Connecting Sri Lanka through unforgettable entertainment</span><br>
+            <span class="fw-normal text-dark">
+                StarEvents Pvt Ltd is Sri Lanka’s leading event management company, renowned for spectacular concerts, vibrant festivals, and cultural celebrations.<br>
+                <b>Our mission:</b> To unite communities, empower artists, and create lasting memories.
+            </span>
+        </p>
+        <div class="mt-2 mb-0">
+            <span class="badge bg-white text-primary px-3 py-2 fs-6 shadow glow-badge">
+                <i class="fa fa-bolt"></i> Celebrating Sri Lanka’s spirit, talent, and togetherness since 2012!
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="container my-2">
+    <hr class="section-divider" />
+</div>
+
+<!-- Company Story, Timeline & Impact (High Cohesion, Abstraction) -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-4 animate-pop-in">
+                <h2 class="fw-bold about-title-gradient mb-3"><i class="fa fa-road"></i> Our Journey</h2>
+                <ul class="timeline list-unstyled mb-4">
+                    <li>
+                        <span class="timeline-year">2012</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>Founded in Colombo</b> – StarEvents launches with a vision to elevate the local entertainment scene and nurture young Sri Lankan talent.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-year">2014</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>First National Tour</b> – Brought together over 20,000 attendees for an islandwide concert series.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-year">2016</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>Cultural Expansion</b> – Introduced theatre, dance festivals, and family carnivals, making entertainment accessible to every community.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-year">2019</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>International Acts</b> – Hosted world-renowned artists, collaborating with global brands and embassies.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-year">2022</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>Digital Transformation</b> – Launched Sri Lanka’s first instant QR ticketing, loyalty rewards, and mobile event platform.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-year">2025</span>
+                        <span class="timeline-dot"></span>
+                        <div>
+                            <b>Community Leadership</b> – Partnered with NGOs, sponsors, and media for charity concerts and cultural outreach programs.
+                        </div>
+                    </li>
+                </ul>
+                <div class="text-center mt-4">
+                    <span class="text-gradient fw-semibold fs-5">
+                        <i class="fa fa-star"></i> Every year, every event, every audience—StarEvents grows with you!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leadership, Team, & Achievements (Encapsulation, High Cohesion) -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-4 animate-fade-in">
+                <h2 class="fw-bold about-title-gradient mb-3"><i class="fa fa-users"></i> Leadership & Team</h2>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4 text-center">
+                        <div class="team-card card border-0 shadow h-100 p-3">
+                            <img src="~/images/team1.jpg" alt="Founder" class="img-fluid rounded-circle team-img mb-2" />
+                            <h5 class="fw-bold text-primary">Dinesh Perera</h5>
+                            <span class="text-info">Founder & CEO</span>
+                            <p class="small mt-2">Visionary leader, passionate about music, arts, and community empowerment. Winner of the 2024 National Event Pioneer Award.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="team-card card border-0 shadow h-100 p-3">
+                            <img src="~/images/team2.jpg" alt="Director" class="img-fluid rounded-circle team-img mb-2" />
+                            <h5 class="fw-bold text-primary">Shalini Fernando</h5>
+                            <span class="text-info">Creative Director</span>
+                            <p class="small mt-2">Driving innovation and artistic excellence in every event. TEDx speaker and festival jury member.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="team-card card border-0 shadow h-100 p-3">
+                            <img src="~/images/team3.jpg" alt="Operations" class="img-fluid rounded-circle team-img mb-2" />
+                            <h5 class="fw-bold text-primary">Kasun Jayawardena</h5>
+                            <span class="text-info">Head of Operations</span>
+                            <p class="small mt-2">Ensuring smooth execution and audience satisfaction at every show. Recognized for logistics excellence by EventPro Magazine.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <span class="text-success fw-semibold fs-5">
+                        <i class="fa fa-heart"></i> Our team is dedicated to your happiness and entertainment!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Core Values, Social Impact, & Awards (High Cohesion, Abstraction) -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 animate-pop-in">
+                <h2 class="fw-bold about-title-gradient mb-3"><i class="fa fa-gem"></i> Our Values & Impact</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled fs-5">
+                            <li><i class="fa fa-check-circle text-success"></i> <b>Inclusivity:</b> Accessible, family-friendly events for all ages, backgrounds, and abilities.</li>
+                            <li><i class="fa fa-check-circle text-success"></i> <b>Creativity:</b> Always innovating, supporting emerging talent and new formats.</li>
+                            <li><i class="fa fa-check-circle text-success"></i> <b>Excellence:</b> Awarded “Best Event Organizer Sri Lanka” (2022, 2024).</li>
+                            <li><i class="fa fa-check-circle text-success"></i> <b>Integrity:</b> Honest, ethical, and transparent partnerships.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled fs-5">
+                            <li><i class="fa fa-check-circle text-primary"></i> <b>Community Impact:</b> Raised over Rs. 12M for local charities and artists since 2020.</li>
+                            <li><i class="fa fa-check-circle text-primary"></i> <b>Sustainability:</b> Eco-friendly venues, digital tickets, and zero-plastic initiatives.</li>
+                            <li><i class="fa fa-check-circle text-primary"></i> <b>Joy:</b> More than 100,000 happy ticket holders and counting.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Awards Gallery (Encapsulation, Loose Coupling) -->
+                <div class="row mt-4 g-2 justify-content-center">
+                    <div class="col-md-3 col-6">
+                        <img src="~/images/award1.jpg" alt="Best Event Organizer" class="img-fluid rounded shadow award-img mb-2" />
+                        <div class="text-center small text-secondary">Best Organizer '22</div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <img src="~/images/award2.jpg" alt="Community Impact" class="img-fluid rounded shadow award-img mb-2" />
+                        <div class="text-center small text-secondary">Impact Award '23</div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <img src="~/images/award3.jpg" alt="Sustainability" class="img-fluid rounded shadow award-img mb-2" />
+                        <div class="text-center small text-secondary">Eco Award '24</div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <span class="text-gradient fw-semibold fs-5">
+                        <i class="fa fa-globe"></i> StarEvents—making a difference in Sri Lanka, one celebration at a time!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Press & Reviews Section (Loose Coupling) -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-4 animate-fade-in">
+                <h2 class="fw-bold about-title-gradient mb-3"><i class="fa fa-newspaper"></i> In the Press</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow h-100 p-3 bg-light">
+                            <div class="mb-2"><i class="fa fa-quote-left text-info"></i> “StarEvents has revolutionized entertainment in Sri Lanka. Their concerts are more than shows—they are cultural phenomena.”</div>
+                            <div class="text-end fst-italic text-secondary">— Daily Mirror</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow h-100 p-3 bg-light">
+                            <div class="mb-2"><i class="fa fa-quote-left text-info"></i> “From ticketing to talent, StarEvents sets the standard for excellence and innovation.”</div>
+                            <div class="text-end fst-italic text-secondary">— Sunday Times</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <span class="text-success fw-semibold fs-5">
+                        <i class="fa fa-thumbs-up"></i> Trusted by press, partners, and fans across the island!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call-to-Action (High Cohesion) -->
+<div class="container my-5 pb-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 text-center animate-pop-in">
+                <h3 class="fw-bold about-title-gradient mb-3"><i class="fa fa-gift"></i> Connect With StarEvents</h3>
+                <p class="lead text-secondary mb-4">
+                    Be part of the excitement, creativity, and culture. <br>
+                    <span class="fw-semibold text-primary">Ready to celebrate with us?</span>
+                </p>
+                <a href="@Url.Action("Events", "Customer")" class="btn btn-gradient-primary btn-lg px-5 shadow">
+                    <i class="fa fa-calendar-alt"></i> Explore Upcoming Events
+                </a>
+                <a href="@Url.Action("Contact", "Home")" class="btn btn-outline-primary btn-lg px-4 ms-2 shadow">
+                    <i class="fa fa-envelope"></i> Contact StarEvents
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

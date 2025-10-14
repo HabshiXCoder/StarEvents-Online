@@ -1,0 +1,97 @@
+﻿.text-gradient {
+    background: linear-gradient(90deg,#2a83fa,#00c6fb,#36e2b3,#f9ca24,#e84118);
+    
+    -webkit-text-fill-color: transparent;
+    
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(7px);
+    border-radius: 1.25rem;
+    box-shadow: 0 6px 32px rgba(44,62,80,0.07), 0 1.5px 8px rgba(0,0,0,0.09);
+    transition: box-shadow 0.2s;
+}
+
+.glass-table {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(4px);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+    padding: 1rem;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    font-size: 1.08em;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(180,210,255,0.09);
+}
+
+.badge.bg-success, .badge.bg-danger {
+    font-size: 0.98rem;
+    padding: 0.48em 0.8em;
+    border-radius: 0.6em;
+    letter-spacing: 0.02em;
+}
+
+.btn-outline-primary, .btn-outline-danger {
+    font-weight: 500;
+    transition: box-shadow 0.15s, border 0.15s;
+    box-shadow: 0 1px 6px rgba(44,62,80,0.06);
+    border-radius: 0.4rem;
+}
+
+    .btn-outline-primary:hover, .btn-outline-primary:focus {
+        background: #2a83fa;
+        color: #fff;
+    }
+
+    .btn-outline-danger:hover, .btn-outline-danger:focus {
+        background: #e84118;
+        color: #fff;
+    }
+
+.btn-gradient-primary {
+    background: linear-gradient(90deg,#2a83fa,#00c6fb,#36e2b3);
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 12px rgba(46,204,113,0.12);
+}
+
+.modal .glass-card {
+    background: rgba(255,255,255,0.17);
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+}
+
+.form-label.fw-bold {
+    font-weight: 600;
+    color: #2a83fa;
+    letter-spacing: 0.02em;
+}
+
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    font-size: 1.06rem;
+    margin-bottom: 0.7rem;
+}
+
+@media (max-width: 767px) {
+    .glass-table, .modal .glass-card {
+        padding: 0.5rem;
+        border-radius: 0.6rem;
+    }
+
+    .table th, .table td {
+        font-size: 0.97em;
+    }
+
+    .btn {
+        padding: 0.5em 1em;
+        font-size: 0.96em;
+    }
+}

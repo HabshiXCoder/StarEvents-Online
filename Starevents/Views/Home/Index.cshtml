@@ -1,0 +1,276 @@
+﻿@model Starevents.ViewModels.IndexViewModel
+@{
+    ViewBag.Title = "StarEvents Pvt Ltd – Sri Lanka’s Premier Event Experience";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var isCustomer = isAuthenticated && User.IsInRole("Customer");
+    var isOrganizer = isAuthenticated && User.IsInRole("Organizer");
+    var isAdmin = isAuthenticated && User.IsInRole("Admin");
+}
+<!--
+    STAR EVENTS LANDING PAGE (OOP Principles)
+    - ENCAPSULATION: Only public-facing event/company info exposed.
+    - ABSTRACTION: Implementation details, backend logic and data sources hidden.
+    - INHERITANCE: Shared layout (_Layout.cshtml) for navigation, footer, consistent look.
+    - HIGH COHESION: Every section is focused on StarEvents, its audience, experiences, and value.
+    - LOOSE COUPLING: Sections and features are modular and updatable independently.
+-->
+<!-- HERO SECTION -->
+<div class="home-hero d-flex justify-content-center align-items-center position-relative">
+    <div class="hero-bg-glow"></div>
+    <div class="glass-card text-center p-5 mx-auto animate-fade-in hero-card shadow-lg">
+        <img src="@Url.Content("~/images/logo.png")" alt="StarEvents Logo" class="home-logo mb-3" />
+        <h1 class="fw-bold hero-title-gradient mb-3 display-3">StarEvents Pvt Ltd</h1>
+        <p class="lead text-secondary mb-3">
+            <span class="fw-semibold text-primary">Sri Lanka’s leading event management & entertainment company</span><br>
+            <span class="fw-normal text-dark">
+                <b>Where every moment is a celebration.</b><br>
+                From electrifying concerts to magical festivals, StarEvents is your ticket to unforgettable experiences.
+            </span>
+        </p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            @if (!isAuthenticated)
+            {
+                <a href="@Url.Action("Events", "Customer")" class="btn btn-gradient-primary btn-lg px-4 shadow-sm">
+                    <i class="fa fa-calendar"></i> Explore Events
+                </a>
+                <a href="@Url.Action("Register", "Auth")" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="fa fa-user-plus"></i> Join StarEvents
+                </a>
+            }
+            else if (isCustomer)
+            {
+                <span class="badge bg-success px-3 py-2 fs-5 me-2">Welcome, @Model.CurrentUser?.FullName!</span>
+                <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-gradient-primary btn-lg px-4 shadow-sm">
+                    <i class="fa fa-user"></i> My Dashboard
+                </a>
+                <a href="@Url.Action("Events", "Customer")" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="fa fa-calendar"></i> Explore Events
+                </a>
+            }
+            else if (isOrganizer)
+            {
+                <span class="badge bg-info px-3 py-2 fs-5 me-2">Welcome, @Model.CurrentUser?.FullName!</span>
+                <a href="@Url.Action("Dashboard", "Organizer")" class="btn btn-gradient-primary btn-lg px-4 shadow-sm">
+                    <i class="fa fa-campground"></i> Organizer Dashboard
+                </a>
+                <a href="@Url.Action("CreateEvent", "Organizer")" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="fa fa-plus-circle"></i> Create Event
+                </a>
+            }
+            else if (isAdmin)
+            {
+                <span class="badge bg-warning px-3 py-2 fs-5 me-2">Admin: @Model.CurrentUser?.FullName</span>
+                <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-gradient-primary btn-lg px-4 shadow-sm">
+                    <i class="fa fa-tools"></i> Admin Dashboard
+                </a>
+                <a href="@Url.Action("CreateCategory", "Admin")" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="fa fa-folder-plus"></i> Add Category
+                </a>
+                <a href="@Url.Action("CreateVenue", "Admin")" class="btn btn-outline-info btn-lg px-4">
+                    <i class="fa fa-map-marker-alt"></i> Add Venue
+                </a>
+            }
+        </div>
+        <div class="mt-4">
+            <span class="badge bg-white text-primary px-3 py-2 fs-6 shadow glow-badge">
+                <i class="fa fa-bolt"></i> Bringing Sri Lanka together, one moment at a time!
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="container my-2">
+    <hr class="section-divider" />
+</div>
+
+<!-- DASHBOARD SUMMARY FOR ADMINS -->
+@if (isAdmin)
+{
+    <div class="container my-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+                <div class="card glass-card p-3 text-center border-0 shadow">
+                    <h6 class="text-secondary fw-bold"><i class="fa fa-calendar-check text-primary"></i> Total Events</h6>
+                    <span class="display-6 fw-bold text-gradient">@Model.TotalEvents</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card glass-card p-3 text-center border-0 shadow">
+                    <h6 class="text-secondary fw-bold"><i class="fa fa-users text-success"></i> Total Users</h6>
+                    <span class="display-6 fw-bold text-gradient">@Model.TotalUsers</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card glass-card p-3 text-center border-0 shadow">
+                    <h6 class="text-secondary fw-bold"><i class="fa fa-map-marker-alt text-info"></i> Venues</h6>
+                    <span class="display-6 fw-bold text-gradient">@Model.TotalVenues</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card glass-card p-3 text-center border-0 shadow">
+                    <h6 class="text-secondary fw-bold"><i class="fa fa-folder-open text-warning"></i> Categories</h6>
+                    <span class="display-6 fw-bold text-gradient">@Model.TotalCategories</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-lg-6">
+                <div class="glass-card p-3">
+                    <h5 class="fw-bold text-gradient"><i class="fa fa-clock"></i> Latest Events</h5>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var evt in Model.LatestEvents)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <b>@evt.Title</b> <span class="text-muted">(@evt.EventDate:yyyy-MM-dd)</span>
+                                </span>
+                                <span class="badge bg-secondary">@evt.Status</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-3">
+                    <h5 class="fw-bold text-gradient"><i class="fa fa-user-plus"></i> Latest Users</h5>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var usr in Model.LatestUsers)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="fa fa-user"></i> @usr.FullName ?? @usr.UserName
+                                </span>
+                                <span class="badge bg-info">@usr.Role</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- CUSTOMER DASHBOARD SUMMARY -->
+@if (isCustomer)
+{
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold text-gradient"><i class="fa fa-calendar-alt"></i> Upcoming Events</h5>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var evt in Model.UpcomingEvents)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <b>@evt.Title</b> <span class="text-muted">(@evt.EventDate:yyyy-MM-dd)</span>
+                                </span>
+                                <span class="badge bg-primary">@evt.Status</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold text-gradient"><i class="fa fa-ticket-alt"></i> My Tickets</h5>
+                    @if (Model.MyTickets.Count == 0)
+                    {
+                        <span class="text-muted">No upcoming tickets.</span>
+                    }
+                    else
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var ticket in Model.MyTickets)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>
+                                        <b>@ticket.Event.Title</b> <span class="text-muted">(@ticket.Event.EventDate:yyyy-MM-dd)</span>
+                                    </span>
+                                    <span class="badge bg-success">Ticket #@ticket.Id</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- ORGANIZER DASHBOARD SUMMARY -->
+@if (isOrganizer)
+{
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold text-gradient"><i class="fa fa-campground"></i> My Organized Events</h5>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var evt in Model.MyOrganizedEvents)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <b>@evt.Title</b> <span class="text-muted">(@evt.EventDate:yyyy-MM-dd)</span>
+                                </span>
+                                <span class="badge bg-info">@evt.Status</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="glass-card p-4 text-center">
+                    <h6 class="fw-bold text-info"><i class="fa fa-calendar-check"></i> Total Events</h6>
+                    <span class="display-6 fw-bold">@Model.MyEventsCount</span>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="glass-card p-4 text-center">
+                    <h6 class="fw-bold text-success"><i class="fa fa-calendar-day"></i> Upcoming</h6>
+                    <span class="display-6 fw-bold">@Model.MyUpcomingEventsCount</span>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- FEATURED EVENTS FOR ALL -->
+<div class="container my-5">
+    <div class="glass-card p-4">
+        <h2 class="fw-bold text-gradient mb-4"><i class="fa fa-music"></i> Featured Events</h2>
+        <div class="row g-4">
+            @foreach (var evt in Model.FeaturedEvents)
+            {
+                <div class="col-md-4">
+                    <div class="card shadow card-feature border-0 glass-card h-100 animate-pop-in">
+                        <img src="@(evt.Venue?.Address != null
+                                         ? Url.Content("~/images/" + evt.Venue.Address.Replace(" ", "_") + ".jpg")
+                                         : Url.Content("~/images/default-event.jpg"))"
+                         alt="@evt.Title" class="img-fluid rounded mb-3" />
+                    <div class="card-body">
+                        <h5 class="card-title text-primary fw-bold">@evt.Title</h5>
+                        <p class="card-text text-secondary mb-2">
+                            @evt.Description
+                        </p>
+                        <div class="mb-2">
+                            <span class="badge bg-success me-2"><i class="fa fa-calendar-day"></i> @evt.EventDate.ToString("MMM dd, yyyy")</span>
+                            <span class="badge bg-info text-dark me-2"><i class="fa fa-location-dot"></i> @evt.Venue?.Name</span>
+                            <span class="badge bg-dark text-light"><i class="fa fa-tag"></i> From @evt.Price.ToString("C")</span>
+                        </div>
+                        <a href="@Url.Action("BookTicket", "Customer", new { eventId = evt.Id })" class="btn btn-sm btn-gradient-primary float-end mt-2 shadow-sm">
+                            <i class="fa fa-ticket"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="text-end mt-4">
+            <a href="@Url.Action("Events", "Customer")" class="btn btn-outline-primary btn-sm px-3 shadow-sm">
+                <i class="fa fa-list"></i> View All Events
+            </a>
+        </div>
+    </div>
+</div>

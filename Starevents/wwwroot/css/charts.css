@@ -1,0 +1,44 @@
+﻿.chart-container {
+    background: rgba(255,255,255,0.98);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+    padding: 1rem 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-card {
+    background: #f1f5f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    color: #6366f1;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.stat-value {
+    font-weight: 700;
+    font-size: 1.16rem;
+    color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .chart-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

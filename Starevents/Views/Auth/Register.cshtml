@@ -1,0 +1,142 @@
+﻿@model Starevents.ViewModels.RegisterViewModel
+@{
+    ViewBag.Title = "Register – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var errorMessage = TempData["Error"] as string ?? "";
+    var successMessage = TempData["Success"] as string ?? "";
+}
+
+/*
+    REGISTER PAGE (OOP Principles)
+    b. ENCAPSULATION: Only exposes fields required for registration, hides backend logic and user creation.
+    c. ABSTRACTION: Presents only necessary information and validation, not inner workings.
+    d. INHERITANCE: Uses shared layout for navigation, branding, and UI consistency.
+    e. HIGH COHESION: Focused solely on customer registration experience.
+    f. LOOSE COUPLING: Form is independent of other system modules; only customers can register.
+*/
+
+<div class="register-hero d-flex justify-content-center align-items-center position-relative">
+    <div class="register-bg-glow"></div>
+    <div class="glass-card text-center p-5 mx-auto animate-fade-in register-card shadow-lg">
+        <img src="@Url.Content("~/images/logo.png")" alt="StarEvents Logo" class="register-logo mb-3" />
+        <h1 class="fw-bold register-title-gradient mb-3 display-5">Create Your StarEvents Account</h1>
+        <p class="lead text-secondary mb-3">
+            <span class="fw-semibold text-primary">Register as a customer and join the excitement!</span>
+        </p>
+        @if (!string.IsNullOrWhiteSpace(errorMessage))
+        {
+            <div class="alert alert-danger glass-error my-3">
+                <i class="fa fa-exclamation-triangle"></i> @errorMessage
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(successMessage))
+        {
+            <div class="alert alert-success glass-success my-3">
+                <i class="fa fa-check-circle"></i> @successMessage
+            </div>
+        }
+        <form method="post" asp-action="Register" asp-controller="Auth" autocomplete="off" class="register-form mt-4" enctype="multipart/form-data" novalidate>
+            <div asp-validation-summary="All" class="text-danger mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label fw-bold">Full Name</label>
+                <input asp-for="FullName" class="form-control rounded" required maxlength="80" placeholder="Your full name" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold">Email Address</label>
+                <input asp-for="Email" class="form-control rounded" required maxlength="80" placeholder="you@email.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-bold">Password</label>
+                <input asp-for="Password" type="password" class="form-control rounded" required maxlength="32" placeholder="Create a password" autocomplete="new-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label fw-bold">Address</label>
+                <input asp-for="Address" class="form-control rounded" maxlength="120" placeholder="Your address" />
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Profile Image</label>
+                <div class="image-upload-area" id="imageDropArea">
+                    <span id="imageDropText">Drag & drop your image here or <label for="ProfileImageUpload" class="browse-link">browse</label></span>
+                    <input type="file" id="ProfileImageUpload" accept="image/*" style="display:none;" />
+                    <img id="previewImage" src="" alt="" style="display:none;max-width:100px;margin-top:10px;" />
+                    <input asp-for="ProfileImage" type="hidden" id="ProfileImage" />
+                </div>
+                <span asp-validation-for="ProfileImage" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DateOfBirth" class="form-label fw-bold">Date of Birth</label>
+                <input asp-for="DateOfBirth" type="date" class="form-control rounded" required />
+                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+            </div>
+            <!-- Only customers can register; role is hidden and defaulted -->
+            <input asp-for="Role" type="hidden" value="Customer" />
+            <button type="submit" class="btn btn-gradient-primary px-4 py-2 shadow w-100 fs-5">
+                <i class="fa fa-user-plus"></i> Register
+            </button>
+        </form>
+        <div class="mt-4 text-center">
+            <span class="text-secondary">Already have an account?</span>
+            <a href="@Url.Action("Login", "Auth")" class="btn btn-sm btn-outline-primary ms-2 px-3">
+                <i class="fa fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+        <div class="mt-4">
+            <span class="badge bg-white text-primary px-3 py-2 fs-6 shadow glow-badge">
+                <i class="fa fa-star"></i> Secure and easy registration!
+            </span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // b. ENCAPSULATION: Only exposes UI, hides upload logic.
+        // c. ABSTRACTION: Abstracts drag-and-drop and upload details.
+        // f. LOOSE COUPLING: JS is independent from backend logic.
+
+        const dropArea = document.getElementById('imageDropArea');
+        const fileInput = document.getElementById('ProfileImageUpload');
+        const profileImageField = document.getElementById('ProfileImage');
+        const previewImage = document.getElementById('previewImage');
+        const dropText = document.getElementById('imageDropText');
+
+        dropArea.addEventListener('click', () => fileInput.click());
+        dropArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            dropArea.classList.add('dragging');
+        });
+        dropArea.addEventListener('dragleave', e => {
+            e.preventDefault();
+            dropArea.classList.remove('dragging');
+        });
+        dropArea.addEventListener('drop', e => {
+            e.preventDefault();
+            dropArea.classList.remove('dragging');
+            const file = e.dataTransfer.files[0];
+            handleImage(file);
+        });
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                handleImage(this.files[0]);
+            }
+        });
+        function handleImage(file) {
+            if(!file || !file.type.startsWith('image/')) return;
+            // For preview only. To upload, you need backend logic.
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewImage.style.display = 'block';
+                profileImageField.value = ""; // If you upload to backend, set URL here.
+                dropText.style.display = "none";
+            }
+            reader.readAsDataURL(file); // For preview only
+            // TODO: Implement backend upload and set profileImageField.value to URL
+        }
+    </script>
+}

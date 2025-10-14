@@ -1,0 +1,130 @@
+﻿@model Starevents.ViewModels.OrganizerRegisterViewModel
+
+@{
+    ViewBag.Title = "Register Organizer – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mt-4 mb-4 fw-bold">
+    <i class="fa fa-user-plus"></i> Register New Organizer
+</h2>
+
+<form asp-action="RegisterOrganizer" asp-controller="Admin" method="post" enctype="multipart/form-data" autocomplete="off" class="glass-form p-4">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="FullName" class="form-label">Full Name</label>
+            <input asp-for="FullName" class="form-control" placeholder="Organizer full name" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" placeholder="Organizer email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="Phone number" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Organization" class="form-label">Organization</label>
+            <input asp-for="Organization" class="form-control" placeholder="Organization name" maxlength="60" />
+            <span asp-validation-for="Organization" class="text-danger"></span>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="Address" class="form-label">Address</label>
+            <input asp-for="Address" class="form-control" placeholder="Address" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="City" class="form-label">City</label>
+            <input asp-for="City" class="form-control" placeholder="City" />
+            <span asp-validation-for="City" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Country" class="form-label">Country</label>
+            <input asp-for="Country" class="form-control" placeholder="Country" />
+            <span asp-validation-for="Country" class="text-danger"></span>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="Password" class="form-label">Initial Password</label>
+            <input asp-for="Password" class="form-control" type="password" placeholder="Initial password" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ProfilePicture" class="form-label">Profile Picture</label>
+            <input asp-for="ProfilePicture" class="form-control" type="file" />
+            <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+            <input asp-for="DateOfBirth" class="form-control" type="date" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="IsActive" class="form-label">Is Active</label>
+            <select asp-for="IsActive" class="form-control">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+            <span asp-validation-for="IsActive" class="text-danger"></span>
+        </div>
+        <!-- Optional: Gender, Website, Bio, Social Links below -->
+        <div class="col-md-6">
+            <label asp-for="Gender" class="form-label">Gender</label>
+            <select asp-for="Gender" class="form-control">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Website" class="form-label">Website</label>
+            <input asp-for="Website" class="form-control" placeholder="Website (optional)" />
+            <span asp-validation-for="Website" class="text-danger"></span>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="Bio" class="form-label">Bio</label>
+            <textarea asp-for="Bio" class="form-control" rows="2" placeholder="Short bio (optional)"></textarea>
+            <span asp-validation-for="Bio" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="LinkedIn" class="form-label">LinkedIn</label>
+            <input asp-for="LinkedIn" class="form-control" placeholder="LinkedIn (optional)" />
+            <span asp-validation-for="LinkedIn" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Twitter" class="form-label">Twitter</label>
+            <input asp-for="Twitter" class="form-control" placeholder="Twitter (optional)" />
+            <span asp-validation-for="Twitter" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Facebook" class="form-label">Facebook</label>
+            <input asp-for="Facebook" class="form-control" placeholder="Facebook (optional)" />
+            <span asp-validation-for="Facebook" class="text-danger"></span>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="RegistrationNotes" class="form-label">Registration Notes</label>
+            <textarea asp-for="RegistrationNotes" class="form-control" rows="2" placeholder="Internal notes (optional)"></textarea>
+            <span asp-validation-for="RegistrationNotes" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="alert alert-info mt-3 text-center">
+        After creation, the Organizer should change their password in the Login Page.
+    </div>
+    <div class="mt-4 d-flex justify-content-between">
+        <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <button type="submit" class="btn btn-gradient-primary px-4 py-2">
+            <i class="fa fa-user-plus"></i> Register Organizer
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

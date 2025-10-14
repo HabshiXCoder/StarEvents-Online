@@ -1,0 +1,131 @@
+﻿@model Starevents.ViewModels.CheckoutViewModel
+@{
+    ViewBag.Title = "Checkout – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/payment-checkout.css" />
+
+<div class="checkout-frame">
+    <div class="checkout-card">
+        <div class="checkout-bar"></div>
+        <div class="checkout-content">
+            <div class="mb-3"><b>Event:</b> @Model.EventTitle</div>
+            <div class="mb-3"><b>Date:</b> @Model.EventDate.ToString("yyyy-MM-dd HH:mm")</div>
+            <div class="mb-3"><b>Venue:</b> @Model.VenueName</div>
+            <div class="mb-3"><b>Customer:</b> @Model.CustomerName (@Model.CustomerEmail)</div>
+            <div class="mb-3"><b>Ticket Price:</b> Rs. @Model.Price.ToString("N2")</div>
+            <div class="mb-3"><b>Final Amount:</b> <span class="text-final-amount" id="finalAmount">Rs. @Model.FinalAmount.ToString("N2")</span></div>
+        </div>
+
+        <!-- PROMO CODE SECTION -->
+        <div class="promo-section">
+            <div class="promo-title">Best Promo Codes for you</div>
+            <div class="promo-list">
+                @if (Model.BestPromoCodes != null && Model.BestPromoCodes.Count > 0)
+                {
+                    foreach (var promo in Model.BestPromoCodes)
+                    {
+                        <span class="promo-code" onclick="applyPromo('@promo.Code', @promo.DiscountAmount)">@promo.Code - @promo.Description</span>
+                    }
+                }
+                else
+                {
+                    <span class="promo-code disabled">No best promo codes available</span>
+                }
+            </div>
+            <a href="javascript:void(0);" class="viewmore-link" onclick="showAllPromos()">View More</a>
+        </div>
+
+        <!-- ALL PROMO CODES MODAL -->
+        <div id="allPromosModal" class="promo-modal" style="display: none;">
+            <div class="promo-modal-content">
+                <div class="promo-modal-header">
+                    <span class="close" onclick="closeAllPromos()">&times;</span>
+                    <h4>All Available Promo Codes</h4>
+                </div>
+                <div class="promo-modal-body">
+                    <div class="promo-scroll-list">
+                        @if (Model.AllPromoCodes != null && Model.AllPromoCodes.Count > 0)
+                        {
+                            foreach (var promo in Model.AllPromoCodes)
+                            {
+                                <span class="promo-code" onclick="applyPromo('@promo.Code', @promo.DiscountAmount)">
+                                    @promo.Code - @promo.Description
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="promo-code disabled">No promo codes available</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="promo-input-section">
+            <input type="text" id="promoInput" class="form-control promo-input" placeholder="Enter promo code" />
+            <button type="button" class="btn btn-gradient-primary promo-apply-btn" onclick="applyCustomPromo()">Apply</button>
+            <span id="promoFeedback" class="promo-feedback"></span>
+        </div>
+
+        <button id="payBtn" class="stripe-btn" type="button">
+            <i class="fa fa-credit-card"></i> Pay with Stripe
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // Use Count check in C# so Model.AllPromoCodes is always a List<PromoCodeViewModel>
+        var promoCodes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllPromoCodes));
+        var originalAmount = @Model.Price;
+        var appliedDiscount = @Model.DiscountAmount;
+
+        function applyPromo(code, discount) {
+            document.getElementById('promoInput').value = code;
+            appliedDiscount = discount;
+            updateFinalAmount();
+            document.getElementById('promoFeedback').innerText = 'Promo code "' + code + '" applied!';
+            closeAllPromos();
+        }
+
+        function applyCustomPromo() {
+            var input = document.getElementById('promoInput').value.trim();
+            var found = promoCodes.find(function(p) { return p.Code === input; });
+            if (found) {
+                applyPromo(found.Code, found.DiscountAmount);
+            } else {
+                appliedDiscount = 0;
+                updateFinalAmount();
+                document.getElementById('promoFeedback').innerText = 'Promo code not valid or expired.';
+            }
+        }
+
+        function updateFinalAmount() {
+            document.getElementById('finalAmount').innerText = 'Rs. ' + (originalAmount - appliedDiscount).toFixed(2);
+        }
+
+        function showAllPromos() {
+            document.getElementById('allPromosModal').style.display = 'block';
+        }
+        function closeAllPromos() {
+            document.getElementById('allPromosModal').style.display = 'none';
+        }
+
+        document.getElementById('payBtn').onclick = function () {
+            var promoCode = document.getElementById('promoInput').value.trim();
+            fetch('@Url.Action("CreateCheckoutSession", "Payment")?eventId=@Model.EventId&promoCode=' + encodeURIComponent(promoCode), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                var stripe = Stripe('@Model.StripePublishableKey');
+                stripe.redirectToCheckout({ sessionId: data.sessionId });
+            });
+        };
+    </script>
+}

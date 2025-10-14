@@ -1,0 +1,157 @@
+﻿@model Starevents.Models.PromoCode
+@{
+    ViewBag.Title = "Create Promo Code – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+    var organizers = ViewBag.Organizers as List<Starevents.Models.ApplicationUser> ?? new List<Starevents.Models.ApplicationUser>();
+    var events = ViewBag.Events as List<Starevents.Models.Event> ?? new List<Starevents.Models.Event>();
+    var promoCodes = ViewBag.PromoCodes as List<Starevents.Models.PromoCode> ?? new List<Starevents.Models.PromoCode>();
+}
+
+<link rel="stylesheet" href="~/css/create-promocode.css" />
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg glass-promocode-card mb-4">
+                <div class="card-header bg-gradient-primary text-white d-flex align-items-center justify-content-between">
+                    <h3 class="mb-0"><i class="fa fa-ticket-alt me-2"></i> Create Promo Code</h3>
+                    <span class="promo-pill">Add & View</span>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrWhiteSpace(successMessage))
+                    {
+                        <div class="alert alert-success text-center mb-3">@successMessage</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(errorMessage))
+                    {
+                        <div class="alert alert-danger text-center mb-3">@errorMessage</div>
+                    }
+                    <form asp-action="CreatePromoCode" method="post" autocomplete="off">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Code" class="form-label">Promo Code <span class="text-danger">*</span></label>
+                                <input asp-for="Code" class="form-control" maxlength="30" placeholder="Enter promo code" required />
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Expiry" class="form-label">Expiry Date <span class="text-danger">*</span></label>
+                                <input asp-for="Expiry" type="date" class="form-control" required />
+                                <span asp-validation-for="Expiry" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Discount" class="form-label">Discount Amount</label>
+                                <input asp-for="Discount" class="form-control" type="number" step="0.01" min="0" placeholder="e.g. 500.00" />
+                                <span asp-validation-for="Discount" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="DiscountPercent" class="form-label">Discount Percent</label>
+                                <input asp-for="DiscountPercent" class="form-control" type="number" min="0" max="100" placeholder="e.g. 15" />
+                                <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="MaxUsage" class="form-label">Max Usage</label>
+                                <input asp-for="MaxUsage" class="form-control" type="number" min="1" placeholder="e.g. 50" />
+                                <span asp-validation-for="MaxUsage" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="OrganizerId" class="form-label">Organizer</label>
+                                <select asp-for="OrganizerId" class="form-select">
+                                    <option value="">-- Select Organizer --</option>
+                                    @foreach (var organizer in organizers)
+                                    {
+                                        <option value="@organizer.Id">@organizer.FullName (@organizer.Email)</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="OrganizerId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EventId" class="form-label">Event</label>
+                                <select asp-for="EventId" class="form-select">
+                                    <option value="">-- Select Event --</option>
+                                    @foreach (var ev in events)
+                                    {
+                                        <option value="@ev.Id">@ev.Title</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="EventId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsActive" class="form-check-label">Active</label>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-gradient-primary">
+                                <i class="fa fa-plus-circle me-1"></i> Create Promo Code
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-lg glass-promocode-card">
+                <div class="card-header bg-gradient-info text-white d-flex align-items-center">
+                    <h5 class="mb-0"><i class="fa fa-ticket-alt me-2"></i> Promo Codes List</h5>
+                </div>
+                <div class="card-body">
+                    @if (promoCodes.Count == 0)
+                    {
+                        <div class="text-muted text-center py-3"><i class="fa fa-info-circle"></i> No promo codes added yet.</div>
+                    }
+                    else
+                    {
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Code</th>
+                                    <th>Discount</th>
+                                    <th>Percent</th>
+                                    <th>Event</th>
+                                    <th>Organizer</th>
+                                    <th>Expiry</th>
+                                    <th>Usage</th>
+                                    <th>Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < promoCodes.Count; i++)
+                                {
+                                    <tr>
+                                        <td>@(i + 1)</td>
+                                        <td class="fw-bold text-primary">@promoCodes[i].Code</td>
+                                        <td>@promoCodes[i].Discount.ToString("C")</td>
+                                        <td>@promoCodes[i].DiscountPercent %</td>
+                                        <td>@promoCodes[i].Event?.Title ?? "-"</td>
+                                        <td>@promoCodes[i].Organizer?.FullName ?? "-"</td>
+                                        <td>@promoCodes[i].Expiry.ToString("yyyy-MM-dd")</td>
+                                        <td>@($"{promoCodes[i].CurrentUsage}/{promoCodes[i].MaxUsage}")</td>
+                                        <td>
+                                            @if (promoCodes[i].IsActive)
+                                            {
+                                                <span class="badge bg-success">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Inactive</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

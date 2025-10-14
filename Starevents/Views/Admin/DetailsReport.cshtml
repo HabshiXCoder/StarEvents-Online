@@ -1,0 +1,105 @@
+﻿@model Starevents.Models.Report
+
+@{
+    ViewBag.Title = "Report Details – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/report-details.css" />
+
+<div class="report-details-bg">
+    <div class="container py-5">
+        <div class="mb-4 text-center">
+            <h2 class="fw-bold gradient-text">
+                <i class="fa fa-file-alt"></i> Report Details
+            </h2>
+            <div class="mt-2">
+                <span class="report-type-pill">@Model.Type ?? "N/A"</span>
+            </div>
+        </div>
+
+        <div class="card shadow-lg glass-report-card mx-auto mb-4" style="max-width: 650px;">
+            <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
+                <span class="fs-5">@Model.Name ?? "N/A"</span>
+                <span>
+                    @if (Model.Status?.ToLower() == "completed")
+                    {
+                        <span class="badge bg-success px-3 py-2">Completed</span>
+                    }
+                    else if (Model.Status?.ToLower() == "pending")
+                    {
+                        <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger px-3 py-2">Failed</span>
+                    }
+                </span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Period</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-light text-dark px-2 py-1">
+                            @(Model.StartDate?.ToString("yyyy-MM-dd") ?? "N/A") -
+                            @(Model.EndDate?.ToString("yyyy-MM-dd") ?? "N/A")
+                        </span>
+                    </dd>
+                    <dt class="col-sm-5">Generated At</dt>
+                    <dd class="col-sm-7">@Model.GeneratedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                    <dt class="col-sm-5">Total Revenue</dt>
+                    <dd class="col-sm-7 fw-semibold text-success">@Model.TotalRevenue.ToString("C")</dd>
+                    <dt class="col-sm-5">Total Tickets Sold</dt>
+                    <dd class="col-sm-7">@Model.TotalTicketsSold</dd>
+                    <dt class="col-sm-5">Total Events</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.TotalEvents > 0)
+                        {
+                            <span class="badge bg-gradient-info">@Model.TotalEvents</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">None</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-5">Total Venues</dt>
+                    <dd class="col-sm-7">@Model.TotalVenues</dd>
+                    <dt class="col-sm-5">Total Customers</dt>
+                    <dd class="col-sm-7">@Model.TotalCustomers</dd>
+                    <dt class="col-sm-5">Total Organizers</dt>
+                    <dd class="col-sm-7">@Model.TotalOrganizers</dd>
+                    <dt class="col-sm-5">Top Event</dt>
+                    <dd class="col-sm-7">
+                        <span class="fw-bold">
+                            @Model.TopEventName ?? "N/A"
+                        </span>
+                        @if (Model.TopEventTicketsSold > 0)
+                        {
+                            <span class="badge bg-info ms-1">@Model.TopEventTicketsSold tickets</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-5">File</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrWhiteSpace(Model.FilePath))
+                        {
+                            <a href="@Url.Action("DownloadReport", "Admin", new { id = Model.Id })"
+                               class="btn btn-sm btn-outline-success">
+                                <i class="fa fa-download"></i> Download Report File
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No file available</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="text-center mb-3">
+            <a href="@Url.Action("Reports", "Admin")" class="btn btn-secondary px-4 py-2">
+                <i class="fa fa-arrow-left"></i> Back to Reports
+            </a>
+        </div>
+    </div>
+</div>

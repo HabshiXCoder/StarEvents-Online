@@ -1,0 +1,128 @@
+﻿.glass-category-card {
+    background: rgba(255,255,255,0.93);
+    border-radius: 18px;
+    box-shadow: 0 8px 36px rgba(99,102,241,.16);
+    backdrop-filter: blur(8px);
+    border: none;
+    margin-bottom: 2rem;
+    transition: box-shadow .22s;
+}
+
+    .glass-category-card:hover {
+        box-shadow: 0 12px 48px rgba(99,102,241,0.18), 0 4px 20px #38bdf8;
+    }
+
+.card-header.bg-gradient-primary {
+    background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%) !important;
+    color: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    box-shadow: 0 1px 10px #6366f133;
+}
+
+.card-header.bg-gradient-info {
+    background: linear-gradient(90deg, #38bdf8 0%, #a5b4fc 100%) !important;
+    color: #fff;
+    border-radius: 18px 18px 0 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 1px 10px #38bdf833;
+}
+
+.report-type-pill {
+    display: inline-block;
+    background: linear-gradient(90deg,#6366f1,#60a5fa);
+    color: #fff;
+    border-radius: 16px;
+    padding: 0.38rem 1.1rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-left: 1rem;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.11);
+    border: 1.5px solid #e0e7ff;
+    letter-spacing: 0.5px;
+}
+
+.card-body {
+    padding: 2rem 1.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #6366f1;
+}
+
+input.form-control, textarea.form-control {
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #f7f9fc;
+    transition: border-color 0.2s;
+}
+
+    input.form-control:focus, textarea.form-control:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px #6366f122;
+    }
+
+.btn-gradient-primary {
+    background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: .5rem 2rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.09);
+    transition: background 0.22s;
+}
+
+    .btn-gradient-primary:hover {
+        background: linear-gradient(90deg, #4338ca 0%, #0ea5e9 100%);
+        color: #fff;
+        box-shadow: 0 2px 18px #6366f1b0;
+    }
+
+.text-danger {
+    font-size: 0.95em;
+    margin-left: 2px;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f6f8fa;
+}
+
+.table thead th {
+    background-color: #e0e7ff !important;
+    font-weight: 600;
+    color: #6366f1;
+    border-bottom: 2px solid #6366f1;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.fw-bold.text-primary {
+    color: #2563eb !important;
+}
+
+.table-hover tbody tr:hover {
+    background: #e0e7ff;
+    transition: background 0.12s;
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem 0.5rem;
+    }
+
+    .card-header {
+        padding: 1rem 0.75rem;
+    }
+
+    .table td, .table th {
+        font-size: 1rem;
+    }
+}

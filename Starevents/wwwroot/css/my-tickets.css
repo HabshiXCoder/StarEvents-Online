@@ -1,0 +1,127 @@
+﻿.my-tickets-title {
+    font-size: 2em;
+    font-weight: 700;
+    margin: 1.5em 0 1em 0;
+    color: #0099f7;
+    text-align: center;
+}
+
+.tickets-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+    justify-content: center;
+}
+
+.ticket-card {
+    background: rgba(255,255,255,0.93);
+    border-radius: 1.2em;
+    box-shadow: 0 5px 32px rgba(44,62,80,0.12), 0 1.5px 8px rgba(0,0,0,0.09);
+    padding: 1.7em 2em 1.2em 2em;
+    min-width: 320px;
+    max-width: 390px;
+    margin: 1em 0;
+    transition: box-shadow 0.18s;
+}
+
+    .ticket-card:hover {
+        box-shadow: 0 10px 48px rgba(44,62,80,0.17);
+    }
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.7em;
+}
+
+.ticket-event {
+    font-weight: 700;
+    font-size: 1.19em;
+    color: #43cea2;
+}
+
+.ticket-status {
+    font-weight: 600;
+    font-size: 1em;
+    padding: 0.3em 0.9em;
+    border-radius: 1em;
+    text-transform: capitalize;
+}
+
+.status-booked, .status-paid {
+    background: linear-gradient(90deg,#43cea2,#0099f7);
+    color: #fff;
+}
+
+.status-cancelled {
+    background: #e84118;
+    color: #fff;
+}
+
+.status-pending {
+    background: #f9ca24;
+    color: #222;
+}
+
+.ticket-body {
+    font-size: 1.07em;
+    color: #222;
+    margin-bottom: 0.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.ticket-qr {
+    margin-top: 0.5em;
+    width: 80px;
+    height: 80px;
+    border-radius: 0.5em;
+    border: 2px solid #43cea2;
+    box-shadow: 0 1.5px 8px rgba(0,0,0,0.09);
+}
+
+.btn-cancel {
+    margin-top: 0.9em;
+    background: linear-gradient(90deg,#f9ca24,#e84118);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.7em 1.5em;
+    border: none;
+    border-radius: 1.2em;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 1px 8px rgba(44,62,80,0.09);
+    transition: filter 0.18s;
+}
+
+    .btn-cancel:hover {
+        filter: brightness(1.13);
+    }
+
+.refund-info {
+    margin-top: 0.7em;
+    color: #43cea2;
+    font-weight: 600;
+    font-size: 1.03em;
+}
+
+.no-tickets {
+    text-align: center;
+    color: #888;
+    font-size: 1.2em;
+    margin-top: 2em;
+}
+
+@media (max-width: 767px) {
+    .ticket-card {
+        padding: 1em;
+        min-width: unset;
+        max-width: 95vw;
+    }
+
+    .tickets-list {
+        gap: 1em;
+    }
+}

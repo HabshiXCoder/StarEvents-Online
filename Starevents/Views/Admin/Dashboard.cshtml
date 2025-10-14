@@ -1,0 +1,279 @@
+﻿@model Starevents.ViewModels.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin Dashboard – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+}
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success text-center mb-2">@successMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger text-center mb-2">@errorMessage</div>
+}
+
+<div class="admin-dashboard-hero d-flex flex-column align-items-center position-relative">
+    <div class="admin-bg-glow"></div>
+    <div class="glass-admin-card p-5 shadow-lg w-100 mb-5">
+        <h1 class="fw-bold admin-title-gradient mb-4 display-5 text-center">
+            <i class="fa fa-user-shield"></i> Admin Dashboard
+        </h1>
+        <div class="row mb-4 g-4">
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-users fa-2x text-primary mb-2"></i>
+                    <h3 class="stat-value">@Model.TotalUsers</h3>
+                    <p class="stat-label">Total Users</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-calendar-check fa-2x text-success mb-2"></i>
+                    <h3 class="stat-value">@Model.TotalEvents</h3>
+                    <p class="stat-label">Total Events</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-ticket-alt fa-2x text-warning mb-2"></i>
+                    <h3 class="stat-value">@Model.TotalTickets</h3>
+                    <p class="stat-label">Tickets Sold</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-money-bill-wave fa-2x text-info mb-2"></i>
+                    <h3 class="stat-value">@Model.TotalRevenue.ToString("C")</h3>
+                    <p class="stat-label">Total Revenue</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-user-tie fa-2x text-secondary mb-2"></i>
+                    <h3 class="stat-value">@Model.TotalOrganizers</h3>
+                    <p class="stat-label">Total Organizers</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-2">
+                <div class="dashboard-stat glass-stat">
+                    <i class="fa fa-user-check fa-2x text-success mb-2"></i>
+                    <h3 class="stat-value">@Model.ActiveOrganizers</h3>
+                    <p class="stat-label">Active Organizers</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Action Buttons -->
+        <div class="row text-center mb-5 g-3">
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("AllUsers", "Admin")" class="btn btn-gradient-primary w-100 py-3 mb-2">
+                    <i class="fa fa-users-cog"></i> Manage Users
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Events", "Admin")" class="btn btn-gradient-success w-100 py-3 mb-2">
+                    <i class="fa fa-calendar-plus"></i> Manage Events
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("PromoCodes", "Admin")" class="btn btn-gradient-warning w-100 py-3 mb-2">
+                    <i class="fa fa-gift"></i> Promo Codes
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Payments", "Admin")" class="btn btn-gradient-info w-100 py-3 mb-2">
+                    <i class="fa fa-credit-card"></i> Payments
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("CreateCategory", "Admin")" class="btn btn-gradient-info w-100 py-3 mb-2">
+                    <i class="fa fa-folder-plus"></i> Create Category
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Reports", "Admin")" class="btn btn-gradient-dark w-100 py-3 mb-2">
+                    <i class="fa fa-chart-bar"></i> Reports & Analytics
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Venues", "Admin")" class="btn btn-gradient-secondary w-100 py-3 mb-2">
+                    <i class="fa fa-map-marker-alt"></i> Manage Venues
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="@Url.Action("Documentation", "Admin")" class="btn btn-gradient-light w-100 py-3 mb-2">
+                    <i class="fa fa-book"></i> Documentation
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <!-- Now links to the dedicated Register Organizer page -->
+                <a href="@Url.Action("RegisterOrganizer", "Admin")" class="btn btn-gradient-primary w-100 py-3 mb-2">
+                    <i class="fa fa-user-plus"></i> Register Organizer
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Organizers Table -->
+        <div class="glass-table-card p-4 mb-4">
+            <h4 class="panel-title mb-3"><i class="fa fa-user-tie"></i> Recent Organizers</h4>
+            <table class="table table-hover table-responsive table-striped">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Organization</th>
+                        <th>Active</th>
+                        <th>City</th>
+                        <th>Country</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.RecentOrganizers != null && Model.RecentOrganizers.Any())
+                    {
+                        foreach (var org in Model.RecentOrganizers)
+                        {
+                            <tr>
+                                <td>@org.FullName</td>
+                                <td>@org.Email</td>
+                                <td>@org.Organization</td>
+                                <td>
+                                    @if (org.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+
+                                        <span class="badge bg-danger">Inactive</span>
+                                    }
+                                </td>
+                                <td>@org.City</td>
+                                <td>@org.Country</td>
+                                <td>@org.CreatedAt.ToShortDateString()</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No recent organizers found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- DataTable Panels -->
+        <div class="row mb-5">
+            <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+                <div class="glass-table-card p-4">
+                    <h4 class="panel-title mb-3"><i class="fa fa-users-cog"></i> Recent Users</h4>
+                    <table class="table table-hover table-responsive table-striped" id="admin-users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Registered</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentUsers != null && Model.RecentUsers.Any())
+                            {
+                                foreach (var user in Model.RecentUsers)
+                                {
+                                    <tr>
+                                        <td>@user.FullName</td>
+                                        <td>@user.Email</td>
+                                        <td>@user.Role</td>
+                                        <td>@user.CreatedAt.ToShortDateString()</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No recent users found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <div class="text-end mt-2">
+                        <a href="@Url.Action("AllUsers", "Admin")" class="btn btn-sm btn-outline-primary">
+                            View All Users <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="glass-table-card p-4">
+                    <h4 class="panel-title mb-3"><i class="fa fa-calendar-alt"></i> Upcoming Events</h4>
+                    <table class="table table-hover table-responsive table-striped" id="admin-events-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Organizer</th>
+                                <th>Date</th>
+                                <th>Venue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.UpcomingEvents != null && Model.UpcomingEvents.Any())
+                            {
+                                foreach (var evt in Model.UpcomingEvents)
+                                {
+                                    <tr>
+                                        <td>@evt.Title</td>
+                                        <td>@evt.OrganizerName</td>
+                                        <td>@evt.EventDate.ToShortDateString()</td>
+                                        <td>@evt.VenueName</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No upcoming events found.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <div class="text-end mt-2">
+                        <a href="@Url.Action("Events", "Admin")" class="btn btn-sm btn-outline-success">
+                            View All Events <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Notices Panel -->
+        <div class="glass-table-card p-4 mb-4">
+            <h4 class="panel-title mb-3"><i class="fa fa-info-circle"></i> System Notices</h4>
+            <ul>
+                <li>New registration fields: Profile Photo, Bio, City, Country, Social Media.</li>
+                <li>Dashboard now shows organizer stats and recent registrations.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('table.table').DataTable({
+                paging: true,
+                searching: true,
+                info: false,
+                pageLength: 6,
+                lengthChange: false
+            });
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}

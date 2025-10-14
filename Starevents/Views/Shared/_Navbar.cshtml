@@ -1,0 +1,173 @@
+﻿@{
+    var isAdmin = User.IsInRole("Admin");
+    var isOrganizer = User.IsInRole("Organizer");
+    var isCustomer = User.IsInRole("Customer");
+    var userName = User.Identity?.Name ?? "Guest";
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Dynamic Events link logic
+    var eventsLink = Url.Action("Events", "Customer");
+    var eventsText = "Events";
+    var eventsIcon = "fa-calendar";
+    var isEventsActive = false;
+
+    if (isAuthenticated && isAdmin)
+    {
+        eventsLink = Url.Action("Events", "Admin");
+        eventsText = "Events";
+        eventsIcon = "fa-calendar-star";
+        isEventsActive = controller == "Admin" && action == "Events";
+    }
+    else if (isAuthenticated && isOrganizer)
+    {
+        eventsLink = Url.Action("ManageEvents", "Organizer");
+        eventsText = "My Events";
+        eventsIcon = "fa-calendar-check";
+        isEventsActive = controller == "Organizer" && action == "ManageEvents";
+    }
+    else if (isAuthenticated && isCustomer)
+    {
+        eventsLink = Url.Action("Events", "Customer");
+        eventsText = "Events";
+        eventsIcon = "fa-calendar";
+        isEventsActive = controller == "Customer" && action == "Events";
+    }
+    else
+    {
+        eventsLink = Url.Action("Events", "Customer");
+        eventsText = "Events";
+        eventsIcon = "fa-calendar";
+        isEventsActive = controller == "Customer" && action == "Events";
+    }
+}
+
+<nav class="navbar navbar-expand-lg sticky-top glass-navbar shadow-lg animated-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Home")">
+            <img src="~/images/logo.png" class="navbar-logo" alt="Starevents Logo" />
+            <span class="brand-text ms-2">STAREVENTS</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated @(controller == "Home" && action == "Index" ? "active" : "")"
+                       href="@Url.Action("Index", "Home")">
+                        <i class="fa fa-home"></i> Home
+                    </a>
+                </li>
+                <!-- Dynamic Events Link -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated @(isEventsActive ? "active" : "")"
+                       href="@eventsLink">
+                        <i class="fa @eventsIcon"></i> @eventsText
+                    </a>
+                </li>
+                <!-- About - all users -->
+                <li class="nav-item">
+                    <a class="nav-link nav-animated @(controller == "Home" && action == "About" ? "active" : "")"
+                       href="@Url.Action("About", "Home")">
+                        <i class="fa fa-info-circle"></i> About
+                    </a>
+                </li>
+
+                <!-- Role-based menus -->
+                @if (isAuthenticated && isAdmin)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Admin" && action == "Dashboard" ? "active" : "")"
+                           href="@Url.Action("Dashboard", "Admin")">
+                            <i class="fa fa-gauge"></i> Admin Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Admin" && action == "AllUsers" ? "active" : "")"
+                           href="@Url.Action("AllUsers", "Admin")">
+                            <i class="fa fa-users"></i> Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Admin" && action == "Reports" ? "active" : "")"
+                           href="@Url.Action("Reports", "Admin")">
+                            <i class="fa fa-chart-line"></i> Reports
+                        </a>
+                    </li>
+                }
+                else if (isAuthenticated && isOrganizer)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Organizer" && action == "Dashboard" ? "active" : "")"
+                           href="@Url.Action("Dashboard", "Organizer")">
+                            <i class="fa fa-gauge"></i> Organizer Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Organizer" && action == "ManageEvents" ? "active" : "")"
+                           href="@Url.Action("ManageEvents", "Organizer")">
+                            <i class="fa fa-calendar-check"></i> My Events
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Organizer" && action == "Reports" ? "active" : "")"
+                           href="@Url.Action("Reports", "Organizer")">
+                            <i class="fa fa-chart-bar"></i> Reports
+                        </a>
+                    </li>
+                }
+                else if (isAuthenticated && isCustomer)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Customer" && action == "Dashboard" ? "active" : "")"
+                           href="@Url.Action("Dashboard", "Customer")">
+                            <i class="fa fa-user"></i> My Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Customer" && action == "MyTickets" ? "active" : "")"
+                           href="@Url.Action("MyTickets", "Customer")">
+                            <i class="fa fa-ticket"></i> My Tickets
+                        </a>
+                    </li>
+                }
+            </ul>
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                @if (isAuthenticated)
+                {
+                    <li class="nav-item">
+                        <span class="navbar-text me-3 user-greeting">
+                            <i class="fa fa-user-circle"></i> Welcome, <b>@userName</b>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <!-- Logout as POST for security -->
+                        <form asp-action="Logout" asp-controller="Auth" method="post" class="d-inline">
+                            <button type="submit" class="nav-link nav-animated btn btn-link p-0" style="border:0; background:none;">
+                                <i class="fa fa-sign-out-alt"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Auth" && action == "Login" ? "active" : "")"
+                           href="@Url.Action("Login", "Auth")">
+                            <i class="fa fa-sign-in-alt"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-animated @(controller == "Auth" && action == "Register" ? "active" : "")"
+                           href="@Url.Action("Register", "Auth")">
+                            <i class="fa fa-user-plus"></i> Register
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

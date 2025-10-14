@@ -1,0 +1,23 @@
+﻿@{
+    Layout = "_Layout.cshtml";
+    ViewBag.Title = "Error";
+    var exceptionMessage = ViewBag.ExceptionMessage as string;
+    var controllerName = ViewBag.ControllerName as string;
+    var actionName = ViewBag.ActionName as string;
+}
+<div class="alert alert-danger mt-4 shadow glass-error" role="alert">
+    <h4 class="alert-heading"><i class="fa fa-exclamation-triangle"></i> Oops, something went wrong!</h4>
+    <hr/>
+    <p>
+        @if (!string.IsNullOrEmpty(controllerName) && !string.IsNullOrEmpty(actionName) && !string.IsNullOrEmpty(exceptionMessage))
+        {
+            <strong>Controller:</strong> <span class="badge bg-secondary">@controllerName</span> <br />
+            <strong>Action:</strong> <span class="badge bg-warning text-dark">@actionName</span> <br />
+            <strong>Exception:</strong> <span class="text-break">@exceptionMessage</span>
+        }
+        else
+        {
+            <span>Sorry, something went wrong. Please try again later or contact support.</span>
+        }
+    </p>
+</div>

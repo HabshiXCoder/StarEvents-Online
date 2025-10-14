@@ -1,0 +1,60 @@
+﻿.text-gradient {
+    background: linear-gradient(90deg,#5f2cfa,#00c6fb,#36e2b3,#f9ca24,#e84118);
+    
+    -webkit-text-fill-color: transparent;
+    
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(7px);
+    border-radius: 1.25rem;
+    box-shadow: 0 6px 32px rgba(44,62,80,0.07), 0 1.5px 8px rgba(0,0,0,0.09);
+    margin-bottom: 1.5rem;
+}
+
+.glass-table {
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(4px);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(44,62,80,0.09);
+    padding: 1rem;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+    font-size: 1.07em;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(180,210,255,0.08);
+}
+
+.badge.bg-success, .badge.bg-danger, .badge.bg-warning, .badge.bg-info, .badge.bg-secondary {
+    font-size: 0.98rem;
+    padding: 0.45em 0.8em;
+    border-radius: 0.6em;
+    letter-spacing: 0.02em;
+}
+
+.display-6 {
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .glass-table, .glass-card {
+        padding: 0.5rem;
+        border-radius: 0.6rem;
+    }
+
+    .table th, .table td {
+        font-size: 0.97em;
+    }
+
+    .btn {
+        padding: 0.5em 1em;
+        font-size: 0.96em;
+    }
+}

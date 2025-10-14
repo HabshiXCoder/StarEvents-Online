@@ -1,0 +1,13 @@
+﻿@model Starevents.ViewModels.CancelTicketResultViewModel
+@{
+    ViewBag.Title = "Cancel Ticket Result";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="cancel-ticket-result-container">
+    <h2>Cancel Ticket Result</h2>
+    <div class="cancel-ticket-result-message @(Model.Success ? "success" : "error")">
+        @Model.Message
+    </div>
+    <a href="@Url.Action("MyTickets", "Customer")" class="btn-back">Back to My Tickets</a>
+</div>

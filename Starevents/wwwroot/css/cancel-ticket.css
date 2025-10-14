@@ -1,0 +1,75 @@
+﻿.cancel-ticket-container, .cancel-ticket-result-container {
+    max-width: 500px;
+    margin: 2em auto;
+    background: #fff;
+    border-radius: 1em;
+    box-shadow: 0 4px 24px rgba(44,62,80,0.11);
+    padding: 2em;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+
+.cancel-ticket-card {
+    padding: 1em;
+    border-radius: 0.9em;
+    background: #f7fbff;
+    margin-bottom: 1.5em;
+    box-shadow: 0 2px 12px rgba(44,62,80,0.05);
+}
+
+.refund-info {
+    margin: 1em 0;
+    color: #43cea2;
+    font-weight: 600;
+}
+
+.btn-cancel-confirm {
+    padding: 0.7em 2em;
+    font-size: 1.09em;
+    background: linear-gradient(90deg,#e84118,#f9ca24);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 1.2em;
+    margin-right: 1em;
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+    .btn-cancel-confirm:hover {
+        filter: brightness(1.09);
+    }
+
+.btn-back {
+    padding: 0.7em 1.7em;
+    font-size: 1.07em;
+    background: #0099f7;
+    color: #fff;
+    border-radius: 1.2em;
+    text-decoration: none;
+    font-weight: 600;
+    transition: filter 0.13s;
+}
+
+    .btn-back:hover {
+        filter: brightness(1.13);
+    }
+
+.cancel-ticket-result-message {
+    margin: 2em 0 2em 0;
+    font-size: 1.18em;
+    padding: 1em;
+    border-radius: 0.7em;
+    text-align: center;
+}
+
+    .cancel-ticket-result-message.success {
+        background: #e9ffe7;
+        color: #43cea2;
+        border: 2px solid #43cea2;
+    }
+
+    .cancel-ticket-result-message.error {
+        background: #ffe9e9;
+        color: #e84118;
+        border: 2px solid #e84118;
+    }

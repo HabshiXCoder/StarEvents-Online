@@ -1,0 +1,30 @@
+﻿@model Starevents.ViewModels.CheckoutViewModel
+@{
+    ViewBag.Title = "Payment Receipt – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/payment-checkout.css" />
+
+<div class="glass-card p-4 mb-4">
+    <h2 class="fw-bold text-gradient mb-2"><i class="fa fa-check-circle"></i> Payment Successful</h2>
+    <div class="mb-3"><b>Event:</b> @Model.EventTitle</div>
+    <div class="mb-3"><b>Date:</b> @Model.EventDate.ToString("yyyy-MM-dd HH:mm")</div>
+    <div class="mb-3"><b>Venue:</b> @Model.VenueName</div>
+    <div class="mb-3"><b>Customer:</b> @Model.CustomerName (@Model.CustomerEmail)</div>
+    <div class="mb-3"><b>Final Amount:</b> <span class="text-success">Rs. @Model.FinalAmount.ToString("N2")</span></div>
+    <div class="mb-3"><b>Transaction ID:</b> <span class="text-primary">@Model.TransactionId</span></div>
+    <div class="mb-3">
+        <b>QR Code:</b>
+        @if (!string.IsNullOrWhiteSpace(Model.QRCodePath))
+        {
+            <img src="@Url.Content(Model.QRCodePath)" alt="QR Code" style="width:120px;height:120px;" class="d-block mt-2" />
+        }
+    </div>
+    <div class="alert alert-success mt-3">
+        Your ticket is booked! A confirmation email (with QR code) has been sent to <b>@Model.CustomerEmail</b>.
+    </div>
+    <a class="btn btn-gradient-primary mt-3" href="@Url.Action("Dashboard", "Customer")">
+        <i class="fa fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>

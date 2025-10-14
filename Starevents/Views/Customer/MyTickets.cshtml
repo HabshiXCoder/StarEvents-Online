@@ -1,0 +1,55 @@
+﻿@model List<Starevents.ViewModels.MyTicketViewModel>
+@{
+    ViewBag.Title = "My Tickets – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/my-tickets.css" />
+
+<h2 class="my-tickets-title">My Tickets</h2>
+<div class="tickets-list">
+    @if (!Model.Any())
+    {
+        <div class="no-tickets">You have not booked any tickets yet.</div>
+    }
+    else
+    {
+        foreach (var ticket in Model)
+        {
+            <div class="ticket-card" id="ticket-@ticket.TicketId">
+                <div class="ticket-header">
+                    <span class="ticket-event">@ticket.EventTitle</span>
+                    <span class="ticket-status status-@ticket.Status.ToLower()" id="status-@ticket.TicketId">@ticket.Status</span>
+                </div>
+                <div class="ticket-body">
+                    <span><b>Date:</b> @ticket.EventDate.ToString("yyyy-MM-dd HH:mm")</span>
+                    <span><b>Venue:</b> @ticket.VenueName</span>
+                    <span><b>Price:</b> Rs. @ticket.Price.ToString("N2")</span>
+                    @if (!string.IsNullOrWhiteSpace(ticket.PromoCode))
+                    {
+                        <span><b>Promo Code:</b> @ticket.PromoCode</span>
+                    }
+                    <span><b>Payment Status:</b> <span id="payment-@ticket.TicketId">@ticket.PaymentStatus</span></span>
+                    @if (!string.IsNullOrWhiteSpace(ticket.QRCodePath) && ticket.Status != "Cancelled")
+                    {
+                        <span>
+                            <b>QR Code:</b><br />
+                            <img src="@ticket.QRCodePath" alt="QR Code" class="ticket-qr" id="qr-@ticket.TicketId" />
+                        </span>
+                    }
+                    @if (ticket.Status != "Cancelled")
+                    {
+                        <!-- Updated link to the dedicated cancel page -->
+                        <a class="btn-cancel" href="@Url.Action("CancelTicketPage", "Customer", new { ticketId = ticket.TicketId })">Cancel Ticket</a>
+                    }
+                    else if (ticket.RefundAmount.HasValue)
+                    {
+                        <div class="refund-info" id="refund-@ticket.TicketId">
+                            <b>Refunded:</b> Rs. @ticket.RefundAmount.Value.ToString("N2") on @ticket.RefundDate?.ToString("yyyy-MM-dd HH:mm")
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>

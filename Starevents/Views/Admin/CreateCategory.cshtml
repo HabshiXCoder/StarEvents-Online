@@ -1,0 +1,87 @@
+﻿@model Starevents.Models.Category
+@{
+    ViewBag.Title = "Create New Category – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+    var categories = ViewBag.Categories as List<Starevents.Models.Category> ?? new List<Starevents.Models.Category>();
+}
+
+<link rel="stylesheet" href="~/css/create-category.css" />
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card shadow-lg glass-category-card mb-4">
+                <div class="card-header bg-gradient-primary text-white d-flex align-items-center justify-content-between">
+                    <h3 class="mb-0"><i class="fa fa-folder-plus me-2"></i> Create New Category</h3>
+                    <span class="report-type-pill">Add & View</span>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrWhiteSpace(successMessage))
+                    {
+                        <div class="alert alert-success text-center mb-3">@successMessage</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(errorMessage))
+                    {
+                        <div class="alert alert-danger text-center mb-3">@errorMessage</div>
+                    }
+                    <form asp-action="CreateCategory" method="post" autocomplete="off">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Category Name <span class="text-danger">*</span></label>
+                            <input asp-for="Name" class="form-control" maxlength="80" placeholder="Enter category name" required />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" maxlength="250" placeholder="Describe the category"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-gradient-primary">
+                                <i class="fa fa-plus-circle me-1"></i> Create Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-lg glass-category-card">
+                <div class="card-header bg-gradient-info text-white d-flex align-items-center">
+                    <h5 class="mb-0"><i class="fa fa-list-alt me-2"></i> Categories List</h5>
+                </div>
+                <div class="card-body">
+                    @if (categories.Count == 0)
+                    {
+                        <div class="text-muted text-center py-3"><i class="fa fa-info-circle"></i> No categories added yet.</div>
+                    }
+                    else
+                    {
+                        <table class="table table-striped table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col"><i class="fa fa-tag"></i> Name</th>
+                                    <th scope="col"><i class="fa fa-align-left"></i> Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < categories.Count; i++)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@(i + 1)</td>
+                                        <td class="fw-bold text-primary">@categories[i].Name</td>
+                                        <td>@categories[i].Description</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

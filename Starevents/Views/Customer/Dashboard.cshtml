@@ -1,0 +1,245 @@
+﻿@model Starevents.ViewModels.CustomerDashboardViewModel
+@{
+    ViewBag.Title = "My Dashboard – StarEvents";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var successMessage = TempData["Success"] as string ?? "";
+    var errorMessage = TempData["Error"] as string ?? "";
+}
+
+<link rel="stylesheet" href="~/css/customer-dashboard.css" />
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success text-center mb-3">@successMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger text-center mb-3">@errorMessage</div>
+}
+
+<h2 class="fw-bold text-gradient mb-4"><i class="fa fa-user"></i> Welcome, @Model.CustomerName!</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Tickets</h5>
+            <div class="display-6 fw-bold text-primary">@Model.TotalTickets</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Total Spent</h5>
+            <div class="display-6 fw-bold text-success">Rs. @Model.TotalSpent.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Events Attended</h5>
+            <div class="display-6 fw-bold text-info">@Model.DistinctEventsAttended</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-3 text-center">
+            <h5 class="mb-1">Last Ticket Booked</h5>
+            <div class="display-6 fw-bold text-warning">@Model.LastTicketBookedDate?.ToString("yyyy-MM-dd HH:mm") ?? "N/A"</div>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-semibold mt-4 mb-2"><i class="fa fa-calendar-alt"></i> My Upcoming Tickets</h4>
+<div class="table-responsive glass-table mb-4">
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Promo Code</th>
+                <th>Payment Status</th>
+                <th>Status</th>
+                <th>Booking Date</th>
+                <th>Organizer</th>
+                <th>QR Code</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.UpcomingTickets)
+            {
+                <tr>
+                    <td>@ticket.EventTitle</td>
+                    <td>@ticket.EventDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@ticket.VenueName</td>
+                    <td>@ticket.CategoryName</td>
+                    <td>Rs. @ticket.Price.ToString("N2")</td>
+                    <td>@ticket.PromoCode</td>
+                    <td>
+                        @if (ticket.PaymentStatus == "Paid")
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Unpaid</span>
+                        }
+                    </td>
+                    <td>
+                        @if (ticket.Status == "Booked")
+                        {
+                            <span class="badge bg-success">Booked</span>
+                        }
+                        else if (ticket.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td>@ticket.BookingDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@ticket.OrganizerName</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(ticket.QRCodePath))
+                        {
+                            <img src="@Url.Content(ticket.QRCodePath)" alt="QR Code" style="width:50px;height:50px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">N/A</span>
+                        }
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#receiptModal" data-ticketid="@ticket.Id">
+                            <i class="fa fa-receipt"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h4 class="fw-semibold mt-4 mb-2"><i class="fa fa-history"></i> My Past Tickets</h4>
+<div class="table-responsive glass-table">
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Promo Code</th>
+                <th>Payment Status</th>
+                <th>Status</th>
+                <th>Booking Date</th>
+                <th>Organizer</th>
+                <th>QR Code</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in Model.PastTickets)
+            {
+                <tr>
+                    <td>@ticket.EventTitle</td>
+                    <td>@ticket.EventDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@ticket.VenueName</td>
+                    <td>@ticket.CategoryName</td>
+                    <td>Rs. @ticket.Price.ToString("N2")</td>
+                    <td>@ticket.PromoCode</td>
+                    <td>
+                        @if (ticket.PaymentStatus == "Paid")
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Unpaid</span>
+                        }
+                    </td>
+                    <td>
+                        @if (ticket.Status == "Booked")
+                        {
+                            <span class="badge bg-success">Booked</span>
+                        }
+                        else if (ticket.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td>@ticket.BookingDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@ticket.OrganizerName</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(ticket.QRCodePath))
+                        {
+                            <img src="@Url.Content(ticket.QRCodePath)" alt="QR Code" style="width:50px;height:50px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">N/A</span>
+                        }
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#receiptModal" data-ticketid="@ticket.Id">
+                            <i class="fa fa-receipt"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h5 class="modal-title" id="receiptModalLabel"><i class="fa fa-receipt"></i> Ticket Receipt</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="receiptModalBody">
+                <!-- Details loaded via JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Modal logic for receipt
+        document.addEventListener('DOMContentLoaded', function(){
+            var receiptModal = document.getElementById('receiptModal');
+            receiptModal.addEventListener('show.bs.modal', function (event) {
+                var btn = event.relatedTarget;
+                var ticketId = btn.getAttribute('data-ticketid');
+                // Output JS array on one line to avoid TS1109
+                var allTickets = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.UpcomingTickets.Concat(Model.PastTickets)));
+                var found = allTickets.find(x => x.Id == ticketId);
+                var html = '';
+                if(found){
+                    html += `<div class="row"><div class="col-md-6"><b>Event:</b> ${found.EventTitle}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Date:</b> ${found.EventDate}</div><div class="col-md-6"><b>Venue:</b> ${found.VenueName}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Category:</b> ${found.CategoryName}</div><div class="col-md-6"><b>Organizer:</b> ${found.OrganizerName}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Price:</b> Rs. ${found.Price?.toFixed(2) ?? 'N/A'}</div><div class="col-md-6"><b>Status:</b> ${found.Status}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Promo Code:</b> ${found.PromoCode ?? 'N/A'}</div><div class="col-md-6"><b>Payment:</b> ${found.PaymentStatus}</div></div>`;
+                    html += `<div class="row"><div class="col-md-6"><b>Booking Date:</b> ${found.BookingDate}</div></div>`;
+                    if(found.QRCodePath){
+                        html += `<hr/><div class="text-center"><b>QR Code:</b><br/><img src='${found.QRCodePath}' width='120' height='120'/></div>`;
+                    }
+                }else{
+                    html = '<div class="alert alert-warning">Ticket not found!</div>';
+                }
+                document.getElementById('receiptModalBody').innerHTML = html;
+            });
+        });
+    </script>
+}
